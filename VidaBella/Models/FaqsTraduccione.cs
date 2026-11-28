@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace RestauranteApi.Models;
+namespace VidaBella.Models;
 
 public partial class FaqsTraduccione
 {

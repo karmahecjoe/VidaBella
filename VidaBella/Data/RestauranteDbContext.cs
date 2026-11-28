@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-using RestauranteApi.Models;
+using VidaBella.Models;
 
-namespace RestauranteApi.Data;
+namespace VidaBella.Data;
 
 public partial class RestauranteDbContext : DbContext
 {
