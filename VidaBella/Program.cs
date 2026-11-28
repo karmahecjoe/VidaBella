@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using VidaBella.Data;
+using VidaBella.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +8,9 @@ builder.Services.AddControllers();
 
 builder.Services.AddDbContext<RestauranteDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("RestauranteDb")));
+
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 
 builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
