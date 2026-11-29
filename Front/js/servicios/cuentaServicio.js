@@ -1,42 +1,88 @@
-// Servicio de demostración: la autenticación real corresponde al backend.
+// Autenticación conectada a los endpoints existentes de la API.
+// La sesión se conserva en memoria porque el backend actual no entrega tokens.
 class CuentaServicio {
-    constructor(almacenamiento) {
-        this.almacenamiento = almacenamiento;
-    }
+    #usuario = null;
+
     ObtenerSesion() {
-        const perfil = this.almacenamiento.Obtener('user', null);
-        return perfil ? new Usuario(perfil.name, perfil.email, perfil.phone) : null;
+        return this.#usuario;
     }
-    IniciarSesion(datos, registrar) {
+
+    async IniciarSesion(datos, registrar) {
+        const nombre = String(datos.get('name') || '').trim();
         const email = String(datos.get('email') || '').trim().toLowerCase();
-        const perfiles = this.almacenamiento.Obtener('profiles', {});
-        let usuario;
+        const telefono = String(datos.get('phone') || '').trim();
+        const password = String(datos.get('password') || '');
+
+        if (!email || !password)
+            throw new Error('Ingresa tu correo electrónico y contraseña.');
+
+        let respuesta;
         if (registrar) {
-            if (Object.hasOwn(perfiles, email))
-                throw new Error('Ya existe una cuenta de demostración con ese correo.');
-            usuario = new Usuario(String(datos.get('name') || ''), email, String(datos.get('phone') || ''));
-            perfiles[email] = usuario;
-            this.almacenamiento.Guardar('profiles', perfiles);
+            if (!nombre)
+                throw new Error('El nombre completo es obligatorio.');
+
+            respuesta = await apiCliente.Crear('/api/Usuarios', {
+                Nombre: nombre,
+                Email: email,
+                Password: password,
+                Telefono: telefono || null,
+                RolId: 4,
+                Estado: 'Activo'
+            });
         }
         else {
-            const perfil = Object.hasOwn(perfiles, email) ? perfiles[email] : null;
-            if (!perfil)
-                throw new Error('Primero crea una cuenta de demostración.');
-            usuario = new Usuario(perfil.name, perfil.email, perfil.phone);
+            respuesta = await apiCliente.Crear('/api/Auth/login', {
+                Email: email,
+                Password: password
+            });
         }
-        this.almacenamiento.Guardar('user', usuario);
+
+        const nombreRespuesta = respuesta?.nombre ?? respuesta?.Nombre ?? nombre;
+        const emailRespuesta = respuesta?.email ?? respuesta?.Email ?? email;
+        const usuario = new Usuario(nombreRespuesta, emailRespuesta, telefono);
+        usuario.id = Number(respuesta?.id ?? respuesta?.Id);
+        usuario.rol = respuesta?.rol ?? respuesta?.Rol ?? 'Cliente';
+        usuario.estado = respuesta?.estado ?? respuesta?.Estado ?? 'Activo';
+
+        if (!Number.isInteger(usuario.id) || usuario.id <= 0)
+            throw new Error('La API no devolvió un identificador de usuario válido.');
+
+        this.#usuario = usuario;
         return usuario;
     }
-    ActualizarPerfil(usuario, datos) {
-        const actualizado = new Usuario(String(datos.get('name') || ''), usuario.email, String(datos.get('phone') || ''));
-        const perfiles = this.almacenamiento.Obtener('profiles', {});
-        perfiles[actualizado.email] = actualizado;
-        this.almacenamiento.Guardar('profiles', perfiles);
-        this.almacenamiento.Guardar('user', actualizado);
+
+    // El DTO actual de actualización exige confirmar la contraseña.
+    // La contraseña solo se envía en esta petición y no se almacena.
+    async ActualizarPerfil(usuario, datos) {
+        const nombre = String(datos.get('name') || '').trim();
+        const telefono = String(datos.get('phone') || '').trim();
+        const password = String(datos.get('password') || '');
+
+        if (!password)
+            throw new Error('Confirma tu contraseña para guardar los cambios del perfil.');
+        if (!Number.isInteger(Number(usuario.id)) || Number(usuario.id) <= 0)
+            throw new Error('No se pudo identificar tu cuenta. Inicia sesión nuevamente.');
+
+        await apiCliente.Actualizar(`/api/Usuarios/${usuario.id}`, {
+            Nombre: nombre,
+            Email: usuario.email,
+            Password: password,
+            Telefono: telefono || null,
+            RolId: 4,
+            Estado: 'Activo'
+        });
+
+        const actualizado = new Usuario(nombre, usuario.email, telefono);
+        actualizado.id = usuario.id;
+        actualizado.rol = usuario.rol;
+        actualizado.estado = usuario.estado;
+        this.#usuario = actualizado;
         return actualizado;
     }
+
     CerrarSesion() {
-        this.almacenamiento.Guardar('user', null);
+        this.#usuario = null;
     }
 }
-const cuentaServicio = new CuentaServicio(store);
+
+const cuentaServicio = new CuentaServicio();

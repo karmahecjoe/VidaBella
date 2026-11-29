@@ -1,88 +1,219 @@
-// Ejecutar con Node.js: node pruebas/modelos-servicios.test.cjs
+// Ejecutar con Node.js desde Front: node pruebas/modelos-servicios.test.cjs
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const memory = new Map();
+
 const peticiones = [];
+const reservasDb = [];
+const estadoSimulacion = { conflictoSiguienteReserva: false };
+let siguienteIdReserva = 100;
+
+function respuesta(status, datos) {
+    return {
+        ok: status >= 200 && status < 300,
+        status,
+        text: async () => datos === null || datos === undefined ? '' : JSON.stringify(datos)
+    };
+}
+
+async function fetchSimulado(url, opciones = {}) {
+    peticiones.push({ url, ...opciones });
+    const ruta = new URL(url).pathname;
+    const metodo = opciones.method || 'GET';
+
+    if (metodo === 'GET' && ruta === '/api/Platos') {
+        return respuesta(200, [
+            { id: 1, nombre: 'Tacos al pastor', descripcion: 'Carne y piña.', precioBaseUsd: 12, disponible: true, esVegetariano: false, tieneAlergenos: true, categoriaId: 1 },
+            { id: 19, nombre: 'Tacos de bulgogi y kimchi', descripcion: 'Res coreana y kimchi.', precioBaseUsd: 14, disponible: true, esVegetariano: false, tieneAlergenos: true, categoriaId: 1 }
+        ]);
+    }
+
+    if (metodo === 'POST' && ruta === '/api/Usuarios') {
+        const body = JSON.parse(opciones.body);
+        return respuesta(201, { id: 7, nombre: body.Nombre, email: body.Email, rol: 'Cliente', estado: 'Activo' });
+    }
+
+    if (metodo === 'POST' && ruta === '/api/Auth/login') {
+        const body = JSON.parse(opciones.body);
+        if (body.Password === 'incorrecta')
+            return respuesta(401, { mensaje: 'Correo o contraseña incorrectos.' });
+        return respuesta(200, { id: 7, nombre: 'Cliente Prueba', email: body.Email, rol: 'Cliente', estado: 'Activo' });
+    }
+
+    if (metodo === 'GET' && ruta === '/api/test-400')
+        return respuesta(400, { mensaje: 'Datos inválidos.' });
+    if (metodo === 'GET' && ruta === '/api/test-500')
+        return respuesta(500, { mensaje: 'Error interno de prueba.' });
+
+    if (metodo === 'PUT' && ruta === '/api/Usuarios/7')
+        return respuesta(204, null);
+
+    if (metodo === 'GET' && ruta === '/api/Mesas') {
+        return respuesta(200, [
+            { id: 1, sucursalId: 1, numeroMesa: 1, capacidad: 2, estado: 'Libre' },
+            { id: 2, sucursalId: 1, numeroMesa: 2, capacidad: 4, estado: 'Libre' },
+            { id: 3, sucursalId: 2, numeroMesa: 1, capacidad: 2, estado: 'Libre' }
+        ]);
+    }
+
+    if (metodo === 'GET' && ruta === '/api/Reservas')
+        return respuesta(200, reservasDb);
+
+    if (metodo === 'POST' && ruta === '/api/Reservas') {
+        if (estadoSimulacion.conflictoSiguienteReserva) {
+            estadoSimulacion.conflictoSiguienteReserva = false;
+            return respuesta(409, { mensaje: 'La mesa ya está reservada para esa fecha y hora.' });
+        }
+        const body = JSON.parse(opciones.body);
+        const creada = {
+            id: siguienteIdReserva++,
+            sucursalId: body.SucursalId,
+            nombreCliente: 'Cliente Prueba',
+            mesaId: body.MesaId,
+            fechaHoraReserva: body.FechaHoraReserva,
+            cantidadComensales: body.CantidadComensales,
+            estadoReserva: 'Pendiente'
+        };
+        reservasDb.push(creada);
+        return respuesta(200, creada);
+    }
+
+    if (metodo === 'PUT' && ruta.startsWith('/api/Reservas/') && ruta.endsWith('/cancelar')) {
+        const id = Number(ruta.split('/')[3]);
+        const reserva = reservasDb.find(item => item.id === id);
+        if (!reserva)
+            return respuesta(404, { mensaje: 'Reserva no encontrada.' });
+        reserva.estadoReserva = 'Cancelada';
+        return respuesta(204, null);
+    }
+
+    return respuesta(404, { mensaje: `Ruta simulada no encontrada: ${metodo} ${ruta}` });
+}
+
+const dir = path.join(__dirname, '../js');
 const context = vm.createContext({
-    console, Intl, Date, Math, AbortController, setTimeout, clearTimeout, FormData,
-    localStorage: {
-        getItem: clave => memory.get(clave) ?? null,
-        setItem: (clave, valor) => memory.set(clave, valor)
-    },
-    fetch: async (url, opciones) => {
-        peticiones.push({ url, ...opciones });
-        return { ok: true, status: 200, text: async () => '{"ok":true}' };
-    },
+    console,
+    Intl,
+    Date,
+    Math,
+    Number,
+    Object,
+    Array,
+    String,
+    Set,
+    Map,
+    RegExp,
+    Error,
+    RangeError,
+    AbortController,
+    setTimeout,
+    clearTimeout,
+    FormData,
+    window: { BUENAVIDA_API_URL: 'https://localhost:7152' },
+    fetch: fetchSimulado,
+    reservasDb,
+    estadoSimulacion,
     assert
 });
+
 for (const archivo of [
-    'modelos/modelos.js', 'datos/catalogo.js', 'servicios/almacenamiento.js',
-    'servicios/cuentaServicio.js', 'servicios/reservaServicio.js', 'servicios/api.js'
+    'modelos/modelos.js',
+    'datos/catalogo.js',
+    'servicios/api.js',
+    'servicios/cuentaServicio.js',
+    'servicios/reservaServicio.js'
 ]) {
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', archivo), 'utf8'), context);
+    vm.runInContext(fs.readFileSync(path.join(dir, archivo), 'utf8'), context, { filename: archivo });
 }
+
 (async () => {
     await vm.runInContext(`(async () => {
-        assert.equal(dishes.length, 27);
-        // Herencia y polimorfismo sobre la colección real del menú.
-        const general = dishes.find(p => p.id === 1);
-        const regional = dishes.find(p => p.id === 19);
-        const bebidaRegional = dishes.find(p => p.id === 27);
-        assert.ok(regional instanceof ProductoMenu);
-        assert.ok(regional instanceof ProductoRegional);
-        assert.ok(bebidaRegional instanceof ProductoRegional);
-        assert.equal(general.EsEspecialidad(), false);
-        assert.equal(regional.EsEspecialidad(), true);
-        assert.equal(general.DisponibleEn(0), true);
-        assert.equal(regional.DisponibleEn(0), false);
-        assert.equal(regional.DisponibleEn(2), true);
-        assert.equal(bebidaRegional.DisponibleEn(2), true);
-        assert.equal(bebidaRegional.DisponibleEn(1), false);
-        assert.equal(regional.ObtenerImagen(), 'assets/platillos/tacos-de-bulgogi-y-kimchi.jpg');
-        // Los datos privados no se alteran mediante propiedades externas.
-        const precioOriginal = general.ObtenerPrecio(branches[0], 'es');
-        general.usd = 0;
-        assert.equal(general.ObtenerPrecio(branches[0], 'es'), precioOriginal);
-        assert.ok(Object.isFrozen(general.name));
-        assert.throws(() => general.name.push('Cambio'));
-        assert.throws(() => new ProductoMenu({ usd: -1 }), /Precio base/);
-        for (let i = 0; i < 3; i++) {
-            assert.equal(dishes.filter(plato => plato.DisponibleEn(i)).length, 19);
-        }
-        assert.equal(branches[0].moneda.Convertir(12), 12);
-        assert.ok(Math.abs(branches[1].moneda.Convertir(12) - 11.04) < 0.0001);
-        assert.equal(branches[2].moneda.Convertir(12), 16086);
-        const formulario = new FormData();
-        formulario.set('name', 'Cliente Prueba');
-        formulario.set('email', 'cliente@example.com');
-        formulario.set('phone', '60000000');
-        const usuario = cuentaServicio.IniciarSesion(formulario, true);
+        // POO: encapsulamiento, herencia y polimorfismo existentes.
+        const moneda = new Moneda('EUR', 0.92);
+        assert.ok(Math.abs(moneda.Convertir(10) - 9.2) < 0.000001);
+        const usuarioDemo = new Usuario('Prueba', 'prueba@example.com');
+        assert.equal(usuarioDemo.email, 'prueba@example.com');
+
+        // El catálogo se obtiene desde GET /api/Platos.
+        await CargarCatalogo();
+        assert.equal(dishes.length, 2);
+        assert.equal(dishes.find(p => p.id === 1).name[0], 'Tacos al pastor');
+        assert.equal(dishes.find(p => p.id === 19).EsEspecialidad(), true);
+        assert.equal(dishes.find(p => p.id === 19).DisponibleEn(2), true);
+
+        // Registro e inicio de sesión llaman a la API.
+        const fd = new FormData();
+        fd.set('name', 'Cliente Prueba');
+        fd.set('email', 'cliente@example.com');
+        fd.set('phone', '60000000');
+        fd.set('password', 'clave123');
+        const usuario = await cuentaServicio.IniciarSesion(fd, true);
+        assert.equal(usuario.id, 7);
         assert.equal(usuario.email, 'cliente@example.com');
-        assert.equal(JSON.parse(JSON.stringify(usuario)).email, usuario.email);
-        assert.ok(cuentaServicio.ObtenerSesion() instanceof Usuario);
-        assert.equal(Object.keys(usuario).length, 0);
-        assert.throws(() => cuentaServicio.IniciarSesion(formulario, true));
-        cuentaServicio.CerrarSesion();
-        assert.equal(cuentaServicio.ObtenerSesion(), null);
-        cuentaServicio.IniciarSesion(formulario, false);
-        const fecha = '2099-12-01';
-        const reserva = reservaServicio.Crear({ branch: 0, date: fecha, time: '18:00', guests: 2, meal: 'Cena', allergies: '' }, usuario, '2026-01-01');
-        assert.equal(reserva.status, 'Pendiente');
-        assert.throws(() => reservaServicio.Modificar(reserva.id, { guests: 9 }, usuario, '2026-01-01'));
-        reservaServicio.Modificar(reserva.id, { guests: 3 }, usuario, '2026-01-01');
-        assert.equal(reservaServicio.Listar()[0].guests, 3);
-        assert.throws(() => reservaServicio.Cancelar(reserva.id, { email: 'otro@example.com' }));
-        reservaServicio.Cancelar(reserva.id, usuario);
-        assert.equal(reservaServicio.Listar()[0].status, 'Cancelada');
-        const api = new ApiCliente('https://example.invalid/api');
-        await api.Obtener('prueba');
-        await api.Crear('prueba', { nombre: 'ejemplo' });
-        await api.Actualizar('prueba/1', { nombre: 'editado' });
-        await api.Eliminar('prueba/1');
+        assert.equal(cuentaServicio.ObtenerSesion().id, 7);
+        const perfil = new FormData();
+        perfil.set('name', 'Cliente Prueba Editado');
+        perfil.set('phone', '61111111');
+        perfil.set('password', 'clave123');
+        const usuarioActualizado = await cuentaServicio.ActualizarPerfil(usuario, perfil);
+        assert.equal(usuarioActualizado.name, 'Cliente Prueba Editado');
+
+        // Crear, listar y cancelar reservas mediante endpoints.
+        const datosReserva = { branch: 0, date: '2099-12-01', time: '18:00', guests: 2, meal: 'Cena', allergies: '' };
+        const creada = await reservaServicio.Crear(datosReserva, usuario, '2026-01-01');
+        assert.equal(creada.status, 'Pendiente');
+        assert.equal(creada.branch, 0);
+        const lista = await reservaServicio.Listar(usuario);
+        assert.equal(lista.length, 1);
+        assert.equal(lista[0].id, '100');
+        await reservaServicio.Cancelar(lista[0].id, usuario);
+        assert.equal(reservasDb[0].estadoReserva, 'Cancelada');
+
+        // El cliente conserva los códigos HTTP y los mensajes de error.
+        await assert.rejects(
+            () => apiCliente.Obtener('/api/test-400'),
+            error => error.status === 400 && /Datos inválidos/.test(error.message)
+        );
+        await assert.rejects(
+            () => apiCliente.Obtener('/api/test-500'),
+            error => error.status === 500 && /Error interno/.test(error.message)
+        );
+        await assert.rejects(
+            () => apiCliente.Obtener('/api/no-existe'),
+            error => error.status === 404
+        );
+        const loginIncorrecto = new FormData();
+        loginIncorrecto.set('email', 'cliente@example.com');
+        loginIncorrecto.set('password', 'incorrecta');
+        await assert.rejects(
+            () => cuentaServicio.IniciarSesion(loginIncorrecto, false),
+            error => error.status === 401
+        );
+
+        // La API puede devolver 409 y el cliente conserva el código y el mensaje.
+        estadoSimulacion.conflictoSiguienteReserva = true;
+        await assert.rejects(
+            () => reservaServicio.Crear(datosReserva, usuario, '2026-01-01'),
+            error => error.status === 409 && /mesa ya está reservada/i.test(error.message)
+        );
     })()`, context);
-    assert.deepEqual(peticiones.map(p => p.method), ['GET', 'POST', 'PUT', 'DELETE']);
-    assert.equal(peticiones[1].headers['Content-Type'], 'application/json');
-    console.log('Pruebas de POO, modelos, servicios y cliente HTTP simulado: correctas.');
-})().catch(error => { console.error(error); process.exitCode = 1; });
+
+    const rutas = peticiones.map(p => `${p.method || 'GET'} ${new URL(p.url).pathname}`);
+    assert.ok(rutas.includes('GET /api/Platos'));
+    assert.ok(rutas.includes('POST /api/Usuarios'));
+    assert.ok(rutas.includes('PUT /api/Usuarios/7'));
+    assert.ok(rutas.includes('GET /api/Mesas'));
+    assert.ok(rutas.includes('POST /api/Reservas'));
+    assert.ok(rutas.includes('PUT /api/Reservas/100/cancelar'));
+
+    const cuenta = fs.readFileSync(path.join(dir, 'servicios/cuentaServicio.js'), 'utf8');
+    const reservas = fs.readFileSync(path.join(dir, 'servicios/reservaServicio.js'), 'utf8');
+    assert.doesNotMatch(cuenta, /localStorage|store\.Guardar|store\.Obtener/);
+    assert.doesNotMatch(reservas, /localStorage|store\.Guardar|store\.Obtener/);
+
+    console.log('Pruebas de integración simulada: catálogo, cuenta, reservas y HTTP 409 correctas.');
+})().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});

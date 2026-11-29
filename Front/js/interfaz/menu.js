@@ -27,12 +27,12 @@ function RenderMenu() {
     $('#localMenu').hidden = !showLocal;
     $('#localTitle').textContent = Traducir('México se encuentra con ' + b.name, 'Mexico meets ' + b.name, '멕시코와 ' + b.name + '의 만남');
     $('#localSubtitle').textContent = Traducir('Tres platillos y una bebida inspirados en los sabores de esta ciudad.', 'Three dishes and one drink inspired by the flavours of this city.', '이 도시의 맛에서 영감을 얻은 세 가지 요리와 음료.');
-    $('#localGrid').innerHTML = showLocal ? local.map(d => RenderDish(d, b)).join('') : '';
+    $('#localGrid').innerHTML = showLocal ? (local.length ? local.map(d => RenderDish(d, b)).join('') : `<p class="muted">${Traducir('No hay especialidades disponibles para esta sucursal.', 'No local specialties are available for this location.', '이 지점에는 현지 특선 메뉴가 없습니다.')}</p>`) : '';
     const shown = filter === 'all' ? common : filter === 'local' ? [] : [...common, ...local].filter(d => d.cat === filter);
     $('#classicMenu').hidden = filter === 'local';
     $('#classicTitle').textContent = filter === 'all' ? Traducir('Los clásicos de la casa', 'House classics', '하우스 클래식') : cats.find(c => c[0] === filter)?.[1] || '';
     $('#classicCount').textContent = shown.length + ' ' + Traducir('opciones', 'options', '가지');
-    $('#menuGrid').innerHTML = shown.map(d => RenderDish(d, b)).join('');
+    $('#menuGrid').innerHTML = shown.length ? shown.map(d => RenderDish(d, b)).join('') : `<p class="muted">${Traducir('No hay platos disponibles en esta categoría.', 'No dishes are available in this category.', '이 카테고리에는 메뉴가 없습니다.')}</p>`;
     $('#menuGrid').scrollLeft = 0;
     $('#localGrid').scrollLeft = 0;
 }

@@ -8,7 +8,7 @@ $('#accountBtn').onclick = Account;
 $('#language').onchange = SetLanguage;
 ['headerBranch', 'currencyBranch', 'contactBranch', 'reserveBranch'].forEach(id => $('#' + id).onchange = e => SetBranch(+e.target.value));
 $('#reserveForm').elements.date.min = Today();
-$('#reserveForm').onsubmit = e => {
+$('#reserveForm').onsubmit = async e => {
     e.preventDefault();
     let r = ReadReservation(e.currentTarget);
     if (!ValidateReservation(r)) {
@@ -20,7 +20,7 @@ $('#reserveForm').onsubmit = e => {
         Auth();
     }
     else
-        SaveReservation(r);
+        await SaveReservation(r);
 };
 $('#filters').addEventListener('click', e => {
     const b = e.target.closest('[data-filter]');
@@ -55,14 +55,14 @@ $('#branchesGrid').addEventListener('click', e => {
 });
 $('#prevDish').onclick = () => $('#menuGrid').scrollBy({ left: -$('#menuGrid').clientWidth * .8, behavior: 'smooth' });
 $('#nextDish').onclick = () => $('#menuGrid').scrollBy({ left: $('#menuGrid').clientWidth * .8, behavior: 'smooth' });
-body.addEventListener('click', e => {
+body.addEventListener('click', async e => {
     const b = e.target.closest('button');
     if (!b)
         return;
     if (b.hasAttribute('data-auth'))
         Auth(b.dataset.auth === 'register');
     if (b.hasAttribute('data-account'))
-        Account();
+        await Account();
     if (b.hasAttribute('data-edit-profile'))
         EditProfile();
     if (b.hasAttribute('data-new')) {
@@ -83,17 +83,18 @@ body.addEventListener('click', e => {
         CloseModal();
     }
     if (b.hasAttribute('data-edit'))
-        EditReservation(b.dataset.edit);
+        await EditReservation(b.dataset.edit);
     if (b.hasAttribute('data-cancel')) {
-        const r = reservaServicio.Listar().find(x => x.id === b.dataset.cancel && x.email === user?.email);
-        if (r && confirm(Traducir('¿Cancelar esta solicitud?', 'Cancel this request?', '예약을 취소하시겠습니까?'))) {
-            try {
-                reservaServicio.Cancelar(r.id, user);
-                Account();
+        try {
+            const reservas = await reservaServicio.Listar(user);
+            const reserva = reservas.find(item => String(item.id) === String(b.dataset.cancel));
+            if (reserva && confirm(Traducir('¿Cancelar esta solicitud?', 'Cancel this request?', '예약을 취소하시겠습니까?'))) {
+                await reservaServicio.Cancelar(reserva.id, user);
+                await Account();
             }
-            catch (error) {
-                Toast(error.message);
-            }
+        }
+        catch (error) {
+            Toast(error.message);
         }
     }
 });
@@ -107,8 +108,16 @@ $('#nav').addEventListener('click', e => {
         $('.hamb').setAttribute('aria-expanded', 'false');
     }
 });
-SetBranch(currentBranch);
-UpdateAccount();
+(async function InicializarBuenaVida() {
+    UpdateAccount();
+    try {
+        await CargarCatalogo();
+    }
+    catch (error) {
+        Toast(error.message);
+    }
+    SetBranch(currentBranch);
+})();
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('js');
     const observer = new IntersectionObserver(entries => entries.forEach(e => {

@@ -15,8 +15,8 @@ No requiere Node.js para usar la página. Node.js es opcional para ejecutar las 
 - `index.html`: estructura semántica, formularios y secciones.
 - `css/`: estilos separados por responsabilidad y cargados en el orden de la cascada; los ajustes responsive y de composición preservan la apariencia de V5.
 - `js/modelos/modelos.js`: clases `Moneda`, `Sucursal`, `ProductoMenu`, `ProductoRegional`, `Usuario` y `Reserva`.
-- `js/datos/`: catálogo de ejemplo, textos multilingües y diapositivas.
-- `js/servicios/`: almacenamiento de demostración, servicios de cuenta/reserva y cliente HTTP.
+- `js/datos/`: metadatos visuales para conservar imágenes y traducciones; los platos y precios se cargan desde la API.
+- `js/servicios/`: almacenamiento de preferencia de sucursal, cliente HTTP y servicios conectados a la API para cuenta y reservas.
 - `js/interfaz/`: presentación, filtros, sucursales, idioma, cuenta, reservas y carrusel.
 - `js/main.js`: suscripción a eventos de la interfaz e inicialización general.
 - `assets/`: recursos de marca, portada, sucursales, platillos y bebidas con nombres descriptivos.
@@ -35,25 +35,32 @@ Ejemplo: los tacos al pastor están disponibles en las tres sucursales, mientras
 
 Eventos: `click`, `change`, `submit`, gestos táctiles, observación de intersección y visibilidad de la pestaña. Capas de frontend: presentación, modelos, datos y servicios. Validaciones de formularios y manejo de excepciones en almacenamiento y solicitudes HTTP. Funciones y clases en PascalCase, variables en camelCase, constantes fijas en SNAKE_CASE.
 
-## Integración con el equipo de backend
+## Integración con la API del equipo
 
-La web funciona en modo demostración. El registro y el ingreso no autentican ni guardan contraseñas; no introducir credenciales reales. Las reservas son solicitudes locales pendientes, no reservas reales. No existe conexión directa a SQL Server desde el navegador.
+El frontend utiliza `js/servicios/api.js` mediante la instancia compartida `apiCliente`. La URL predeterminada es `https://localhost:7152`, según el perfil HTTPS de `VidaBella/Properties/launchSettings.json`. Si el backend utiliza otra dirección, cambiar `API_BASE_URL` en `api.js` o definir `window.BUENAVIDA_API_URL` antes de cargar ese archivo.
 
-El archivo `js/servicios/api.js` contiene la clase `ApiCliente` con GET, POST, PUT y DELETE, manejo de respuestas HTTP y timeout. Ejemplo de uso (la URL y las rutas deben acordarse con el equipo):
+Endpoints utilizados:
 
-```js
-const api = new ApiCliente('URL_BASE_DE_LA_API');
-const respuesta = await api.Obtener('RUTA_ACORDADA');
-```
+- `GET /api/Platos`: catálogo y precios.
+- `POST /api/Usuarios`: registro de clientes (RolId 4, según los roles semilla compartidos por el equipo).
+- `POST /api/Auth/login`: inicio de sesión.
+- `PUT /api/Usuarios/{id}`: actualización de perfil; el formulario pide confirmar la contraseña porque el DTO actual la exige.
+- `GET /api/Mesas` y `GET /api/Reservas`: consulta de mesas y reservas para seleccionar una mesa disponible.
+- `POST /api/Reservas`: creación de una reserva en la API.
+- `PUT /api/Reservas/{id}/cancelar`: cancelación de una reserva.
 
-No se inventaron endpoints. Para conectar la API, sustituir los servicios de demostración por servicios asíncronos que usen `ApiCliente`, adaptar el renderizado al catálogo y DTO reales, y usar el mecanismo de autenticación del backend. Coordinar CORS si los orígenes son distintos. El backend debe validar identidad, permisos, capacidad, disponibilidad de mesas y reservas. Las fechas y horas de reserva deben manejarse en la zona de la sucursal. En el prototipo se validan con la hora del navegador.
+`ApiCliente` conserva el estado HTTP y el mensaje de la API, incluidos 400, 401, 404, 409 y 500. La sesión de usuario se mantiene en memoria; como el backend actual no devuelve un token de sesión, el cliente deberá iniciar sesión nuevamente al recargar la página. La preferencia de sucursal sí se conserva localmente, pero las cuentas y reservas ya no se guardan allí.
 
-El catálogo de ejemplo utiliza índices de sucursal 0/1/2; mapearlos a los IDs reales de la API. El esquema SQL suministrado no incluye relación Plato-Sucursal; las especialidades exclusivas son un comportamiento de muestra hasta que el equipo defina su persistencia. La moneda se calcula con las tasas fijas del script SQL: USD 1, EUR 0.92, KRW 1340.50. Precios ilustrativos.
+El DTO `ReservaDto` actual no devuelve `UsuarioId`, correo, tipo de comida ni alergias. Por eso, el historial del cliente se filtra por `NombreCliente`; dos clientes con el mismo nombre podrían ver coincidencias. La API tampoco tiene una ruta para modificar reservas; esa acción informa que el endpoint no existe y no realiza un cambio local.
+
+**Requisitos pendientes del backend para que la conexión real funcione:** el `Program.cs` del ZIP no registra `IPlatoService`, `IReservaService` ni `IMesaService`; tampoco configura CORS para el origen del frontend. Además, `PlatoService` asigna propiedades `bool?` del modelo a propiedades `bool` de `PlatoDto`, lo que debe revisarse para compilar. Estos archivos de C# no se modificaron en esta corrección, de acuerdo con el alcance solicitado. Coordinar esos puntos con el responsable de la API antes de probar desde Live Server o XAMPP.
+
+Para ejecutar las pruebas simuladas desde esta carpeta: `node pruebas/modelos-servicios.test.cjs`. Las pruebas no sustituyen una prueba con la API y SQL Server reales.
 
 ## Recursos visuales
 
 Se conservaron el logo, el diseño negro y dorado, las llamas, las animaciones y las imágenes de la V5. Son imágenes generadas o referenciales; algunas son recortes de resolución limitada y no representan fotografías reales del restaurante.
 
-## Verificación V7
+## Verificación de integración frontend
 
-Se ejecutaron las pruebas de modelos, encapsulamiento, herencia, polimorfismo, catálogo, moneda, servicios de cuenta y reservas y cliente HTTP simulado. Se revisó la sintaxis de los archivos JavaScript. No se modificó el HTML, el CSS ni las imágenes respecto a V6. No se ha comprobado esta versión en un navegador con recursos cargados ni con una API real.
+Se ejecutaron pruebas simuladas de carga del catálogo, registro, inicio de sesión, actualización de perfil, creación y cancelación de reservas y errores HTTP 400, 401, 404, 409 y 500. También se revisó la sintaxis de los archivos JavaScript. No se modificaron CSS, imágenes ni el diseño visual. No se pudo verificar la conexión real con SQL Server porque la configuración del backend indicada arriba sigue pendiente.
