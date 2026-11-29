@@ -1,0 +1,68 @@
+/* Animaciones y entrada de elementos */
+
+.reveal {
+    opacity: 1;
+}
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity .75s,transform .75s;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateX(-32px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes enterRight {
+    from {
+        opacity: 0;
+        transform: translateX(32px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes flicker {
+    from {
+        transform: scale(.94,1.04) rotate(-3deg);
+    }
+    to {
+        transform: scale(1.04,.97) rotate(3deg);
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .4;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-7px);
+    }
+}

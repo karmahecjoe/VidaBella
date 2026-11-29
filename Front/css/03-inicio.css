@@ -1,0 +1,203 @@
+/* Portada, decoración y banda animada */
+
+.hero {
+    min-height: 660px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 74px 0 92px;
+    position: relative;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    animation: enter .9s both;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+}
+
+.eyebrow>span:first-child:empty {
+    display: inline-block;
+    width: 25px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero h1 {
+    margin: 25px 0;
+}
+
+.hero h1 em {
+    display: block;
+}
+
+.hero p, .story p, .booking p, .contact-grid p {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 510px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 32px 0 42px;
+}
+
+.hero-note {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.hero-art {
+    position: relative;
+    min-width: 0;
+    aspect-ratio: 1/1;
+    display: grid;
+    place-items: center;
+    animation: enterRight 1.15s both;
+}
+
+.hero-food {
+    width: 83%;
+    height: 83%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 70px #df751f22;
+    filter: saturate(1.13) contrast(1.04);
+    animation: float 8s ease-in-out infinite;
+}
+
+.orbit {
+    position: absolute;
+    inset: 3%;
+    border: 1px dashed #a78342;
+    border-radius: 50%;
+    transform: rotate(-20deg);
+}
+
+.stamp {
+    position: absolute;
+    right: 4%;
+    top: 7%;
+    display: grid;
+    place-content: center;
+    width: 90px;
+    height: 90px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: #18110b;
+    color: var(--gold2);
+    font-size: 25px;
+    line-height: 1;
+    text-align: center;
+    transform: rotate(12deg);
+    font-family: Georgia;
+}
+
+.stamp small {
+    font: 800 10px Arial;
+    letter-spacing: .2em;
+    margin-top: 5px;
+}
+
+.spark {
+    position: absolute;
+    color: var(--gold2);
+    font-size: 30px;
+    animation: twinkle 2.5s infinite alternate;
+}
+
+.s1 {
+    top: 16%;
+    left: 5%;
+}
+
+.s2 {
+    bottom: 13%;
+    right: 5%;
+    animation-delay: .9s;
+}
+
+.art-caption {
+    position: absolute;
+    bottom: -8px;
+    right: 7%;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: .15em;
+}
+
+.flame {
+    position: absolute;
+    width: 75px;
+    height: 110px;
+    pointer-events: none;
+    background: url('../assets/marca/flame.svg') center/contain no-repeat;
+    filter: drop-shadow(0 0 10px #eb6c2044);
+    animation: flicker 2.6s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+}
+
+.flame-a {
+    left: 3%;
+    bottom: 6%;
+    width: 100px;
+    height: 150px;
+    rotate: -12deg;
+}
+
+.flame-b {
+    right: 1%;
+    bottom: 15%;
+    width: 58px;
+    height: 80px;
+    rotate: 17deg;
+    animation-delay: .5s;
+}
+
+.scroll-cue {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+}
+
+.ticker {
+    overflow: hidden;
+    background: var(--gold);
+    color: #201508;
+    padding: 11px 0;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: .14em;
+    transform: rotate(-1.5deg);
+    margin: 4px 0 25px;
+}
+
+.ticker-track {
+    width: max-content;
+    display: flex;
+    animation: marquee 33s linear infinite;
+}
