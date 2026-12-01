@@ -5,9 +5,9 @@ namespace VidaBella.DTOs
         string Nombre,
         string Descripcion,
         decimal PrecioBaseUsd,
-        bool Disponible,
-        bool EsVegetariano,
-        bool TieneAlergenos,
+        bool? Disponible,
+        bool? EsVegetariano,
+        bool? TieneAlergenos,
         int CategoriaId
     );
 }

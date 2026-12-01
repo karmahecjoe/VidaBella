@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <meta content="#11100e" name="theme-color"/>
+        <title>BuenaVida | Cocina mexicana</title>
+        <link href="assets/marca/mascota.svg" rel="icon"/>
+        <link href="css/01-global.css" rel="stylesheet"/>
+        <link href="css/02-componentes.css" rel="stylesheet"/>
+        <link href="css/03-inicio.css" rel="stylesheet"/>
+        <link href="css/04-menu.css" rel="stylesheet"/>
+        <link href="css/05-secciones.css" rel="stylesheet"/>
+        <link href="css/06-formularios.css" rel="stylesheet"/>
+        <link href="css/07-animaciones.css" rel="stylesheet"/>
+        <link href="css/08-responsive.css" rel="stylesheet"/>
+        <link href="css/09-editorial.css" rel="stylesheet"/>
+        <link href="css/10-header.css" rel="stylesheet"/>
+        <link href="css/11-catalogo.css" rel="stylesheet"/>
+        <script defer="" src="js/modelos/modelos.js"></script>
+        <script defer="" src="js/datos/catalogo.js"></script>
+        <script defer="" src="js/datos/traducciones.js"></script>
+        <script defer="" src="js/servicios/almacenamiento.js"></script>
+        <script defer="" src="js/servicios/api.js"></script>
+        <script defer="" src="js/servicios/cuentaServicio.js"></script>
+        <script defer="" src="js/servicios/reservaServicio.js"></script>
+        <script defer="" src="js/interfaz/estado.js"></script>
+        <script defer="" src="js/interfaz/menu.js"></script>
+        <script defer="" src="js/interfaz/sucursales.js"></script>
+        <script defer="" src="js/interfaz/idioma.js"></script>
+        <script defer="" src="js/interfaz/cuenta.js"></script>
+        <script defer="" src="js/interfaz/reservas.js"></script>
+        <script defer="" src="js/interfaz/carrusel.js"></script>
+        <script defer="" src="js/main.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#inicio">Ir al contenido</a>
+        <header class="header">
+            <a class="brand" href="#inicio"><img alt="" src="assets/marca/mascota.svg"/><span>BUENAVIDA<small>RESTAURANTE MEXICANO</small></span></a>
+            <button aria-controls="nav" aria-expanded="false" aria-label="Abrir menú" class="hamb">☰</button>
+            <nav id="nav">
+                <a data-t="home" href="#inicio">Inicio</a>
+                <a data-t="menu" href="#menu">Menú</a>
+                <a data-t="branches" href="#sucursales">Sucursales</a>
+                <a data-t="contact" href="#contacto">Contacto</a>
+                <button class="link" data-t="account" id="accountBtn">Mi cuenta</button>
+            </nav>
+            <div class="nav-right">
+                <select aria-label="Sucursal y moneda" id="headerBranch">
+                    <option value="0">Panamá · USD</option>
+                    <option value="1">Madrid · EUR</option>
+                    <option value="2">Seúl · KRW</option>
+                </select>
+                <select aria-label="Idioma" id="language">
+                    <option value="es">ES</option>
+                    <option value="en">EN</option>
+                    <option value="ko">KO</option>
+                </select>
+                <a class="button small" data-t="book" href="#reservas">Reservar mesa</a>
+            </div>
+        </header>
+        <main id="inicio">
+            <section aria-label="Presentación de BuenaVida" class="hero-stage">
+                <div aria-hidden="true" class="hero-decoration">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                </div>
+                <div aria-roledescription="carrusel" class="hero wrap" id="heroCarousel">
+                    <div class="hero-copy" id="heroCopy">
+                        <div class="eyebrow">
+                            <span></span>
+                            <span id="slideTag">COCINA MEXICANA · HECHA CON FUEGO</span>
+                        </div>
+                        <h1 id="slideTitle">El sabor de <em>la buena vida.</em></h1>
+                        <p id="slideDesc">Tortillas doradas, salsas con carácter y momentos que merecen compartirse. México en cada bocado.</p>
+                        <div class="actions">
+                            <a class="button" data-t="book" href="#reservas">Reservar mesa</a>
+                            <a class="button outline" data-t="seeMenu" href="#menu">Ver menú ↗</a>
+                        </div>
+                        <div class="hero-note">
+                            <span class="gold">✳</span>
+                            <span data-t="heroNote">Tres ciudades. Una misma pasión.</span>
+                        </div>
+                    </div>
+                    <div class="hero-art">
+                        <div class="orbit"></div>
+                        <div class="hero-ring"></div>
+                        <div class="hero-image-window">
+                            <div class="hero-image-track" id="heroImageTrack">
+                                <img alt="Tacos mexicanos" src="assets/portada/hero.jpg"/>
+                                <img alt="Tacos de la casa" src="assets/portada/tacos.jpg"/>
+                                <img alt="Interior del restaurante" src="assets/portada/restaurant.jpg"/>
+                            </div>
+                        </div>
+                        <span class="stamp">100%<br/><small>SABOR</small></span>
+                        <span aria-hidden="true" class="flame flame-a"></span>
+                        <span aria-hidden="true" class="flame flame-b"></span>
+                        <span aria-hidden="true" class="spark s1">✦</span>
+                        <span aria-hidden="true" class="spark s2">✦</span>
+                        <span class="art-caption" id="slideCaption">01 / EL FUEGO DE MÉXICO</span>
+                    </div>
+                    <div class="hero-controls">
+                        <div class="slide-number">
+                            <strong id="slideNumber">01</strong>
+                            <span> / 03</span>
+                        </div>
+                        <button aria-label="Diapositiva anterior" id="heroPrev" type="button">←</button>
+                        <div class="hero-dots" id="heroDots">
+                            <button aria-current="true" aria-label="Diapositiva 1" data-slide="0"></button>
+                            <button aria-label="Diapositiva 2" data-slide="1"></button>
+                            <button aria-label="Diapositiva 3" data-slide="2"></button>
+                        </div>
+                        <button aria-label="Diapositiva siguiente" id="heroNext" type="button">→</button>
+                        <button aria-label="Pausar carrusel" id="heroPause" type="button">Ⅱ</button>
+                    </div>
+                    <a aria-label="Desplazarse al menú" class="scroll-cue" href="#menu">↓</a>
+                </div>
+                <div aria-hidden="true" class="hero-sideword">MÉXICO · FUEGO · SABOR</div>
+            </section>
+            <div aria-hidden="true" class="ticker">
+                <div class="ticker-track">
+                    <span>HECHO CON FUEGO　✦　SABOR AUTÉNTICO　✦　BUENA COMIDA, BUENA VIDA　✦　MÉXICO EN TU MESA　✦　</span>
+                    <span>HECHO CON FUEGO　✦　SABOR AUTÉNTICO　✦　BUENA COMIDA, BUENA VIDA　✦　MÉXICO EN TU MESA　✦　</span>
+                </div>
+            </div>
+            <div class="wrap feature-strip reveal">
+                <div>
+                    <span>✦</span>
+                    <div>
+                        <strong data-t="feature1">Sabor mexicano</strong>
+                        <small data-t="feature1b">Tradición en cada bocado</small>
+                    </div>
+                </div>
+                <div>
+                    <span>♨</span>
+                    <div>
+                        <strong data-t="feature2">Hecho con fuego</strong>
+                        <small data-t="feature2b">El carácter de nuestra cocina</small>
+                    </div>
+                </div>
+                <div>
+                    <span>◎</span>
+                    <div>
+                        <strong data-t="feature3">Tres destinos</strong>
+                        <small data-t="feature3b">Panamá · Madrid · Seúl</small>
+                    </div>
+                </div>
+            </div>
+            <section class="section wrap" id="menu">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="eyebrow gold">01 / <span data-t="explore">EXPLORA EL SABOR</span></div>
+                        <h2 data-t="menuTitle">El antojo <em>empieza aquí.</em></h2>
+                    </div>
+                    <div class="branch-control">
+                        <label data-t="priceBranch" for="currencyBranch">Ver precios de</label>
+                        <select id="currencyBranch">
+                            <option value="0">Panamá · USD</option>
+                            <option value="1">Madrid · EUR</option>
+                            <option value="2">Seúl · KRW</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="menu-tools reveal">
+                    <div class="filters" id="filters"></div>
+                    <div aria-live="polite" class="active-location" id="activeLocation"></div>
+                </div>
+                <div class="menu-group local-menu" id="localMenu">
+                    <div class="menu-group-heading">
+                        <div>
+                            <div class="eyebrow gold">✦ BUENAVIDA / FUSIÓN</div>
+                            <h3 id="localTitle"></h3>
+                            <p class="muted" id="localSubtitle"></p>
+                        </div>
+                        <span aria-hidden="true" class="local-mark">✦</span>
+                    </div>
+                    <div class="menu-grid local-grid" id="localGrid"></div>
+                </div>
+                <div class="menu-group" id="classicMenu">
+                    <div class="menu-group-heading classic-heading">
+                        <h3 id="classicTitle"></h3>
+                        <div class="slider-buttons">
+                            <span class="muted" id="classicCount"></span>
+                            <button aria-label="Anterior" id="prevDish">←</button>
+                            <button aria-label="Siguiente" id="nextDish">→</button>
+                        </div>
+                    </div>
+                    <div class="menu-grid" id="menuGrid"></div>
+                </div>
+                <div class="menu-footer">
+                    <small data-t="samplePrices">Los precios se muestran según la sucursal seleccionada. Consulta la disponibilidad con nuestro equipo.</small>
+                </div>
+            </section>
+            <section class="story reveal">
+                <div class="wrap story-grid">
+                    <div class="story-photo">
+                        <img alt="Interior cálido de restaurante" src="assets/portada/restaurant.jpg"/>
+                        <span aria-hidden="true" class="flame flame-c"></span>
+                    </div>
+                    <div>
+                        <div class="eyebrow">02 / <span data-t="storyTag">NUESTRA ESENCIA</span></div>
+                        <h2 data-t="storyTitle">Donde hay fuego, <em>hay vida.</em></h2>
+                        <p data-t="storyText">BuenaVida celebra la mesa mexicana: el aroma de las especias, la alegría de reunirse y el sabor que nos hace volver.</p>
+                        <a class="button outline" data-t="findUs" href="#sucursales">Encuéntranos ↗</a>
+                    </div>
+                </div>
+            </section>
+            <section class="section wrap" id="sucursales">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="eyebrow gold">03 / <span data-t="world">EN EL MUNDO</span></div>
+                        <h2 data-t="branchTitle">Tres destinos. <em>Un solo sabor.</em></h2>
+                    </div>
+                </div>
+                <div class="branches-grid reveal" id="branchesGrid"></div>
+            </section>
+            <section class="section booking" id="reservas">
+                <div class="wrap booking-grid">
+                    <div class="reveal">
+                        <div class="eyebrow gold">04 / <span data-t="yourTable">TU MESA TE ESPERA</span></div>
+                        <h2 data-t="bookTitle">Haz espacio para <em>lo bueno.</em></h2>
+                        <p data-t="bookDesc">Elige tu sucursal, fecha y hora. Te esperamos con los sabores de México.</p>
+                        <div class="booking-art">
+                            <img alt="Mascota de BuenaVida" src="assets/marca/mascota.svg"/>
+                            <span aria-hidden="true" class="flame flame-d"></span>
+                        </div>
+                    </div>
+                    <form class="panel reveal" id="reserveForm">
+                        <div class="form-head">
+                            <span class="eyebrow gold" data-t="reservation">RESERVACIÓN</span>
+                            <h3 data-t="book">Reservar mesa</h3>
+                            <p class="muted" data-t="reserveHint">Solicitud de reserva · sujeta a disponibilidad.</p>
+                        </div>
+                        <label><span data-t="branch">Sucursal</span><select id="reserveBranch" name="branch" required=""><option value="0">Panamá · USD</option><option value="1">Madrid · EUR</option><option value="2">Seúl · KRW</option></select></label>
+                        <div class="form-row">
+                            <label><span data-t="date">Fecha</span><input name="date" required="" type="date"/></label>
+                            <label><span data-t="time">Hora</span><input name="time" required="" type="time"/></label>
+                        </div>
+                        <div class="form-row">
+                            <label><span data-t="guests">Comensales</span><input max="4" min="1" name="guests" required="" type="number" value="2"/></label>
+                            <label><span data-t="meal">Tipo de comida</span><select name="meal"><option data-t="lunch" value="Almuerzo">Almuerzo</option><option data-t="dinner" value="Cena">Cena</option></select></label>
+                        </div>
+                        <label><span data-t="allergies">Alergias o restricciones (opcional)</span><textarea maxlength="255" name="allergies" rows="2"></textarea></label>
+                        <button class="button full" data-t="request" type="submit">Solicitar reserva →</button>
+                        <p aria-live="polite" class="form-message" id="reserveMsg"></p>
+                    </form>
+                </div>
+            </section>
+            <section class="section wrap contact-grid" id="contacto">
+                <div class="reveal">
+                    <div class="eyebrow gold">05 / <span data-t="contact">CONTACTO</span></div>
+                    <h2 data-t="contactTitle">Hablemos.</h2>
+                    <p data-t="contactDesc">¿Tienes preguntas sobre tu visita? Selecciona una sucursal para consultar sus datos de contacto.</p>
+                    <label><span data-t="branch">Sucursal</span><select id="contactBranch"><option value="0">Panamá</option><option value="1">Madrid</option><option value="2">Seúl</option></select></label>
+                    <div id="contactDetails"></div>
+                </div>
+                <div class="faq reveal">
+                    <h3 data-t="faq">Preguntas frecuentes</h3>
+                    <details>
+                        <summary data-t="q1">¿Cómo puedo reservar?</summary>
+                        <p data-t="a1">Crea una cuenta, elige la sucursal, fecha, hora y número de personas.</p>
+                    </details>
+                    <details>
+                        <summary data-t="q2">¿Puedo modificar o cancelar mi reserva?</summary>
+                        <p data-t="a2">Sí. En Mi cuenta podrás gestionar las solicitudes que hayas realizado.</p>
+                    </details>
+                    <details>
+                        <summary data-t="q3">¿En qué moneda se muestran los precios?</summary>
+                        <p data-t="a3">En dólares, euros o wones según la sucursal que selecciones.</p>
+                    </details>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <div class="wrap footer-inner">
+                <a class="brand" href="#inicio"><img alt="" src="assets/marca/mascota.svg"/><span>BUENAVIDA<small>RESTAURANTE MEXICANO</small></span></a>
+                <span>© 2026 BuenaVida · <span data-t="demo">Prototipo académico</span></span>
+                <a data-t="backTop" href="#inicio">Volver arriba ↑</a>
+            </div>
+        </footer>
+        <dialog id="modal">
+            <div class="modal-top">
+                <span class="eyebrow gold">BUENAVIDA</span>
+                <button aria-label="Cerrar" class="icon-button" id="closeModal">×</button>
+            </div>
+            <div id="modalBody"></div>
+        </dialog>
+        <div class="toast" id="toast" role="status"></div>
+    </body>
+</html>
