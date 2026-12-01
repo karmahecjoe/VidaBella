@@ -1,0 +1,7 @@
+/* Chef | Estilos exclusivos de las órdenes en cocina. */
+
+.order-card { display: grid; align-content: start; gap: 12px; }
+.order-meta { margin-bottom: 8px; font-size: 18px; }
+.order-card .dash-lista { margin-top: 4px; }
+
+

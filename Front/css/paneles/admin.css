@@ -1,0 +1,26 @@
+/* Administrador | Estilos exclusivos del reporte de ventas. */
+
+.admin-main { max-width: 960px; }
+.admin-title {
+    margin: 0 0 8px;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 40px);
+}
+.admin-subtitle, .admin-note { color: var(--muted); }
+.admin-subtitle { margin-bottom: 22px; }
+.admin-note { margin-top: 18px; font-size: 13px; line-height: 1.6; }
+.admin-note strong { color: var(--gold2); }
+.admin-table-wrap { overflow-x: auto; }
+.reporte-tabla { width: 100%; border-collapse: collapse; }
+.reporte-tabla th, .reporte-tabla td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #44351f;
+    text-align: left;
+}
+.reporte-tabla th { color: var(--gold); font-size: 13px; }
+.reporte-tabla td { color: var(--text); }
+.reporte-tabla tbody tr:hover { background: #ffffff08; }
+.report-total { color: var(--green); font-weight: 700; }
+
+

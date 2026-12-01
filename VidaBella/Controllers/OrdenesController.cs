@@ -37,5 +37,12 @@ namespace VidaBella.Controllers
             var cambiado = await _servicio.CambiarEstadoAsync(id, nuevoEstado);
             return cambiado ? NoContent() : NotFound();
         }
+
+        [HttpGet]
+        [ProducesResponseType<IReadOnlyList<OrdenDto>>(StatusCodes.Status200OK)]
+        public async Task<ActionResult<IReadOnlyList<OrdenDto>>> ObtenerTodas()
+        {
+            return Ok(await _servicio.ObtenerTodasAsync());
+        }
     }
 }
