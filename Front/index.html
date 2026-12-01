@@ -4,180 +4,95 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="#11100e" name="theme-color"/>
-  <title>
-   BuenaVida | Cocina mexicana
-  </title>
+  <title>BuenaVida | Cocina mexicana</title>
   <link href="assets/marca/mascota.svg" rel="icon"/>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/componentes.css">
   <link rel="stylesheet" href="css/animaciones.css">
   <link rel="stylesheet" href="css/paginas/index.css">
-  <script defer="" src="js/modelos/modelos.js">
-  </script>
-  <script defer="" src="js/datos/catalogo.js">
-  </script>
-  <script defer="" src="js/datos/traducciones.js">
-  </script>
-  <script defer="" src="js/servicios/almacenamiento.js">
-  </script>
-  <script defer="" src="js/servicios/api.js">
-  </script>
-  <script defer="" src="js/servicios/cuentaServicio.js">
-  </script>
-  <script defer="" src="js/servicios/reservaServicio.js">
-  </script>
-  <script defer="" src="js/interfaz/estado.js">
-  </script>
-  <script defer="" src="js/interfaz/menu.js">
-  </script>
-  <script defer="" src="js/interfaz/sucursales.js">
-  </script>
-  <script defer="" src="js/interfaz/idioma.js">
-  </script>
-  <script defer="" src="js/interfaz/cuenta.js">
-  </script>
-  <script defer="" src="js/interfaz/reservas.js">
-  </script>
-  <script defer="" src="js/interfaz/carrusel.js">
-  </script>
-  <script defer="" src="js/main.js">
-  </script>
+  <script defer="" src="js/modelos/modelos.js"></script>
+  <script defer="" src="js/datos/catalogo.js"></script>
+  <script defer="" src="js/datos/traducciones.js"></script>
+  <script defer="" src="js/servicios/almacenamiento.js"></script>
+  <script defer="" src="js/servicios/api.js"></script>
+  <script defer="" src="js/servicios/cuentaServicio.js"></script>
+  <script defer="" src="js/servicios/reservaServicio.js"></script>
+  <script defer="" src="js/interfaz/estado.js"></script>
+  <script defer="" src="js/interfaz/menu.js"></script>
+  <script defer="" src="js/interfaz/sucursales.js"></script>
+  <script defer="" src="js/interfaz/idioma.js"></script>
+  <script defer="" src="js/interfaz/cuenta.js"></script>
+  <script defer="" src="js/interfaz/reservas.js"></script>
+  <script defer="" src="js/interfaz/carrusel.js"></script>
+  <script defer="" src="js/main.js"></script>
  </head>
  <body>
-  <a class="skip" href="#inicio">
-   Ir al contenido
-  </a>
+  <a class="skip" href="#inicio">Ir al contenido</a>
   <!-- Encabezado principal con logo, navegación, búsqueda a Google y redes -->
   <header class="header" id="siteHeader">
    <a aria-label="BuenaVida, volver al inicio" class="brand" href="#inicio">
     <img alt="Logo de BuenaVida" src="assets/marca/mascota.svg"/>
-    <span>
-     BUENAVIDA
-     <small>
-      RESTAURANTE MEXICANO
-     </small>
-    </span>
+    <span>BUENAVIDA<small>RESTAURANTE MEXICANO</small></span>
    </a>
    <button aria-controls="nav" aria-expanded="false" aria-label="Abrir menú de navegación" class="hamb" type="button">
-    <span aria-hidden="true">
-     ☰
-    </span>
+    <span aria-hidden="true">☰</span>
    </button>
    <nav aria-label="Navegación principal" id="nav">
-    <a data-t="home" href="#inicio">
-     Inicio
-    </a>
-    <a data-t="menu" href="#menu">
-     Menú
-    </a>
-    <a data-t="branches" href="#sucursales">
-     Sucursales
-    </a>
-    <a href="#noticias">
-     Noticias
-    </a>
-    <a href="sobre-nosotros.html">
-     Sobre nosotros
-    </a>
-    <a data-t="contact" href="#contacto">
-     Contacto
-    </a>
-    <button class="link" data-t="account" id="accountBtn" type="button">
-     Mi cuenta
-    </button>
+    <a data-t="home" href="#inicio">Inicio</a>
+    <a data-t="menu" href="#menu">Menú</a>
+    <a data-t="branches" href="#sucursales">Sucursales</a>
+    <a href="#noticias">Noticias</a>
+    <a href="sobre-nosotros.html">Sobre nosotros</a>
+    <a data-t="contact" href="#contacto">Contacto</a>
+    <button class="link" data-t="account" id="accountBtn" type="button">Mi cuenta</button>
    </nav>
    <div class="nav-right">
     <a aria-label="Buscar BuenaVida en Google" class="search-link" href="https://www.google.com/search?q=BuenaVida+restaurante+mexicano" rel="noopener noreferrer" target="_blank" title="Buscar BuenaVida">
      <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
-      <circle cx="10.8" cy="10.8" r="6.7">
-      </circle>
-      <path d="m16 16 4.2 4.2">
-      </path>
+      <circle cx="10.8" cy="10.8" r="6.7"></circle>
+      <path d="m16 16 4.2 4.2"></path>
      </svg>
     </a>
-    <label class="visually-hidden" for="headerBranch">
-     Sucursal y moneda
-    </label>
+    <label class="visually-hidden" for="headerBranch">Sucursal y moneda</label>
     <select aria-label="Sucursal y moneda" id="headerBranch">
-     <option value="0">
-      Panamá · USD
-     </option>
-     <option value="1">
-      Madrid · EUR
-     </option>
-     <option value="2">
-      Seúl · KRW
-     </option>
+     <option value="0">Panamá · USD</option>
+     <option value="1">Madrid · EUR</option>
+     <option value="2">Seúl · KRW</option>
     </select>
-    <label class="visually-hidden" for="language">
-     Idioma
-    </label>
+    <label class="visually-hidden" for="language">Idioma</label>
     <select aria-label="Idioma" id="language">
-     <option value="es">
-      ES
-     </option>
-     <option value="en">
-      EN
-     </option>
-     <option value="ko">
-      KO
-     </option>
+     <option value="es">ES</option>
+     <option value="en">EN</option>
+     <option value="ko">KO</option>
     </select>
-    <a class="button small" data-t="book" href="#reservas">
-     Reservar mesa
-    </a>
+    <a class="button small" data-t="book" href="#reservas">Reservar mesa</a>
    </div>
   </header>
   <main id="inicio">
    <section aria-label="Presentación de BuenaVida" class="hero-stage">
     <div aria-hidden="true" class="hero-decoration">
-     <i>
-     </i>
-     <i>
-     </i>
-     <i>
-     </i>
+     <i></i><i></i><i></i>
     </div>
     <div aria-roledescription="carrusel" class="hero wrap" id="heroCarousel">
      <div class="hero-copy" id="heroCopy">
       <div class="eyebrow">
-       <span>
-       </span>
-       <span id="slideTag">
-        COCINA MEXICANA · HECHA CON FUEGO
-       </span>
+       <span></span>
+       <span id="slideTag">COCINA MEXICANA · HECHA CON FUEGO</span>
       </div>
-      <h1 id="slideTitle">
-       El sabor de
-       <em>
-        la buena vida.
-       </em>
-      </h1>
-      <p id="slideDesc">
-       Tortillas doradas, salsas con carácter y momentos que merecen compartirse. México en cada bocado.
-      </p>
+      <h1 id="slideTitle">El sabor de <em>la buena vida.</em></h1>
+      <p id="slideDesc">Tortillas doradas, salsas con carácter y momentos que merecen compartirse. México en cada bocado.</p>
       <div class="actions">
-       <a class="button" data-t="book" href="#reservas">
-        Reservar mesa
-       </a>
-       <a class="button outline" data-t="seeMenu" href="#menu">
-        Ver menú ↗
-       </a>
+       <a class="button" data-t="book" href="#reservas">Reservar mesa</a>
+       <a class="button outline" data-t="seeMenu" href="#menu">Ver menú ↗</a>
       </div>
       <div class="hero-note">
-       <span class="gold">
-        ✳
-       </span>
-       <span data-t="heroNote">
-        Tres ciudades. Una misma pasión.
-       </span>
+       <span class="gold">✳</span>
+       <span data-t="heroNote">Tres ciudades. Una misma pasión.</span>
       </div>
      </div>
      <div class="hero-art">
-      <div class="orbit">
-      </div>
-      <div class="hero-ring">
-      </div>
+      <div class="orbit"></div>
+      <div class="hero-ring"></div>
       <div class="hero-image-window">
        <div class="hero-image-track" id="heroImageTrack">
         <img alt="Tacos mexicanos" src="assets/portada/hero.jpg"/>
@@ -185,275 +100,134 @@
         <img alt="Interior del restaurante" src="assets/portada/restaurant.jpg"/>
        </div>
       </div>
-      <span class="stamp">
-       100%
-       <br/>
-       <small>
-        SABOR
-       </small>
-      </span>
-      <span aria-hidden="true" class="flame flame-a">
-      </span>
-      <span aria-hidden="true" class="flame flame-b">
-      </span>
-      <span aria-hidden="true" class="spark s1">
-       ✦
-      </span>
-      <span aria-hidden="true" class="spark s2">
-       ✦
-      </span>
-      <span class="art-caption" id="slideCaption">
-       01 / EL FUEGO DE MÉXICO
-      </span>
+      <span class="stamp">100%<br/><small>SABOR</small></span>
+      <span aria-hidden="true" class="flame flame-a"></span>
+      <span aria-hidden="true" class="flame flame-b"></span>
+      <span aria-hidden="true" class="spark s1">✦</span>
+      <span aria-hidden="true" class="spark s2">✦</span>
+      <span class="art-caption" id="slideCaption">01 / EL FUEGO DE MÉXICO</span>
      </div>
      <div class="hero-controls">
       <div class="slide-number">
-       <strong id="slideNumber">
-        01
-       </strong>
-       <span>
-        / 03
-       </span>
+       <strong id="slideNumber">01</strong>
+       <span> / 03</span>
       </div>
-      <button aria-label="Diapositiva anterior" id="heroPrev" type="button">
-       ←
-      </button>
+      <button aria-label="Diapositiva anterior" id="heroPrev" type="button">←</button>
       <div class="hero-dots" id="heroDots">
-       <button aria-current="true" aria-label="Diapositiva 1" data-slide="0">
-       </button>
-       <button aria-label="Diapositiva 2" data-slide="1">
-       </button>
-       <button aria-label="Diapositiva 3" data-slide="2">
-       </button>
+       <button aria-current="true" aria-label="Diapositiva 1" data-slide="0"></button>
+       <button aria-label="Diapositiva 2" data-slide="1"></button>
+       <button aria-label="Diapositiva 3" data-slide="2"></button>
       </div>
-      <button aria-label="Diapositiva siguiente" id="heroNext" type="button">
-       →
-      </button>
-      <button aria-label="Pausar carrusel" id="heroPause" type="button">
-       Ⅱ
-      </button>
+      <button aria-label="Diapositiva siguiente" id="heroNext" type="button">→</button>
+      <button aria-label="Pausar carrusel" id="heroPause" type="button">Ⅱ</button>
      </div>
-     <a aria-label="Desplazarse al menú" class="scroll-cue" href="#menu">
-      ↓
-     </a>
+     <a aria-label="Desplazarse al menú" class="scroll-cue" href="#menu">↓</a>
     </div>
-    <div aria-hidden="true" class="hero-sideword">
-     MÉXICO · FUEGO · SABOR
-    </div>
+    <div aria-hidden="true" class="hero-sideword">MÉXICO · FUEGO · SABOR</div>
    </section>
    <div aria-hidden="true" class="ticker">
     <div class="ticker-track">
-     <span>
-      HECHO CON FUEGO ✦ SABOR AUTÉNTICO ✦ BUENA COMIDA, BUENA VIDA ✦ MÉXICO EN TU MESA ✦
-     </span>
-     <span>
-      HECHO CON FUEGO ✦ SABOR AUTÉNTICO ✦ BUENA COMIDA, BUENA VIDA ✦ MÉXICO EN TU MESA ✦
-     </span>
+     <span>HECHO CON FUEGO ✦ SABOR AUTÉNTICO ✦ BUENA COMIDA, BUENA VIDA ✦ MÉXICO EN TU MESA ✦</span>
+     <span>HECHO CON FUEGO ✦ SABOR AUTÉNTICO ✦ BUENA COMIDA, BUENA VIDA ✦ MÉXICO EN TU MESA ✦</span>
     </div>
    </div>
    <div class="wrap feature-strip reveal">
     <div>
-     <span>
-      ✦
-     </span>
+     <span>✦</span>
      <div>
-      <strong data-t="feature1">
-       Sabor mexicano
-      </strong>
-      <small data-t="feature1b">
-       Tradición en cada bocado
-      </small>
+      <strong data-t="feature1">Sabor mexicano</strong>
+      <small data-t="feature1b">Tradición en cada bocado</small>
      </div>
     </div>
     <div>
-     <span>
-      ♨
-     </span>
+     <span>♨</span>
      <div>
-      <strong data-t="feature2">
-       Hecho con fuego
-      </strong>
-      <small data-t="feature2b">
-       El carácter de nuestra cocina
-      </small>
+      <strong data-t="feature2">Hecho con fuego</strong>
+      <small data-t="feature2b">El carácter de nuestra cocina</small>
      </div>
     </div>
     <div>
-     <span>
-      ◎
-     </span>
+     <span>◎</span>
      <div>
-      <strong data-t="feature3">
-       Tres destinos
-      </strong>
-      <small data-t="feature3b">
-       Panamá · Madrid · Seúl
-      </small>
+      <strong data-t="feature3">Tres destinos</strong>
+      <small data-t="feature3b">Panamá · Madrid · Seúl</small>
      </div>
     </div>
    </div>
    <section class="section wrap" id="menu">
     <div class="section-head reveal">
      <div>
-      <div class="eyebrow gold">
-       01 /
-       <span data-t="explore">
-        EXPLORA EL SABOR
-       </span>
-      </div>
-      <h2 data-t="menuTitle">
-       El antojo
-       <em>
-        empieza aquí.
-       </em>
-      </h2>
+      <div class="eyebrow gold">01 / <span data-t="explore">EXPLORA EL SABOR</span></div>
+      <h2 data-t="menuTitle">El antojo <em>empieza aquí.</em></h2>
      </div>
      <div class="branch-control">
-      <label data-t="priceBranch" for="currencyBranch">
-       Ver precios de
-      </label>
+      <label data-t="priceBranch" for="currencyBranch">Ver precios de</label>
       <select id="currencyBranch">
-       <option value="0">
-        Panamá · USD
-       </option>
-       <option value="1">
-        Madrid · EUR
-       </option>
-       <option value="2">
-        Seúl · KRW
-       </option>
+       <option value="0">Panamá · USD</option>
+       <option value="1">Madrid · EUR</option>
+       <option value="2">Seúl · KRW</option>
       </select>
      </div>
     </div>
     <div class="menu-tools reveal">
-     <div class="filters" id="filters">
-     </div>
-     <div aria-live="polite" class="active-location" id="activeLocation">
-     </div>
+     <div class="filters" id="filters"></div>
+     <div aria-live="polite" class="active-location" id="activeLocation"></div>
     </div>
     <div class="menu-group local-menu" id="localMenu">
      <div class="menu-group-heading">
       <div>
-       <div class="eyebrow gold">
-        ✦ BUENAVIDA / FUSIÓN
-       </div>
-       <h3 id="localTitle">
-       </h3>
-       <p class="muted" id="localSubtitle">
-       </p>
+       <div class="eyebrow gold">✦ BUENAVIDA / FUSIÓN</div>
+       <h3 id="localTitle"></h3>
+       <p class="muted" id="localSubtitle"></p>
       </div>
-      <span aria-hidden="true" class="local-mark">
-       ✦
-      </span>
+      <span aria-hidden="true" class="local-mark">✦</span>
      </div>
-     <div class="menu-grid local-grid" id="localGrid">
-     </div>
+     <div class="menu-grid local-grid" id="localGrid"></div>
     </div>
     <div class="menu-group" id="classicMenu">
      <div class="menu-group-heading classic-heading">
-      <h3 id="classicTitle">
-      </h3>
+      <h3 id="classicTitle"></h3>
       <div class="slider-buttons">
-       <span class="muted" id="classicCount">
-       </span>
-       <button aria-label="Anterior" id="prevDish">
-        ←
-       </button>
-       <button aria-label="Siguiente" id="nextDish">
-        →
-       </button>
+       <span class="muted" id="classicCount"></span>
+       <button aria-label="Anterior" id="prevDish">←</button>
+       <button aria-label="Siguiente" id="nextDish">→</button>
       </div>
      </div>
-     <div class="menu-grid" id="menuGrid">
-     </div>
+     <div class="menu-grid" id="menuGrid"></div>
     </div>
     <div class="menu-footer">
-     <small data-t="samplePrices">
-      Los precios se muestran según la sucursal seleccionada. Consulta la disponibilidad con nuestro equipo.
-     </small>
+     <small data-t="samplePrices">Los precios se muestran según la sucursal seleccionada. Consulta la disponibilidad con nuestro equipo.</small>
     </div>
    </section>
    <section aria-labelledby="storyHeading" class="story reveal" id="sobre-buena-vida">
     <div class="wrap story-grid">
      <div class="story-photo">
       <img alt="Ambiente cálido de un restaurante con una mesa preparada para compartir" loading="lazy" src="assets/portada/restaurant.jpg"/>
-      <span class="story-photo-label">
-       BUENAVIDA · DESDE EL FUEGO
-      </span>
-      <span aria-hidden="true" class="flame flame-c">
-      </span>
+      <span class="story-photo-label">BUENAVIDA · DESDE EL FUEGO</span>
+      <span aria-hidden="true" class="flame flame-c"></span>
      </div>
      <div class="story-content">
-      <div class="eyebrow">
-       02 /
-       <span data-t="storyTag">
-        NUESTRA ESENCIA
-       </span>
-      </div>
-      <h2 data-t="storyTitle" id="storyHeading">
-       Una mesa abierta al mundo,
-       <em>
-        con raíces mexicanas.
-       </em>
-      </h2>
-      <p data-t="storyText">
-       BuenaVida nace de una idea sencilla: reunir a las personas alrededor de una buena comida.
-                Nuestra propuesta celebra las recetas mexicanas, el trabajo artesanal y el gusto por descubrir
-                nuevos sabores.
-      </p>
-      <p class="story-detail" data-t="storyDetail">
-       Conservamos la inspiración de la cocina tradicional y la combinamos con ingredientes y
-                referencias de Panamá, Madrid y Seúl. Cada sucursal aporta su propio carácter sin perder
-                la esencia de nuestra mesa.
-      </p>
+      <div class="eyebrow">02 / <span data-t="storyTag">NUESTRA ESENCIA</span></div>
+      <h2 data-t="storyTitle" id="storyHeading">Una mesa abierta al mundo, <em>con raíces mexicanas.</em></h2>
+      <p data-t="storyText">BuenaVida nace de una idea sencilla: reunir a las personas alrededor de una buena comida. Nuestra propuesta celebra las recetas mexicanas, el trabajo artesanal y el gusto por descubrir nuevos sabores.</p>
+      <p class="story-detail" data-t="storyDetail">Conservamos la inspiración de la cocina tradicional y la combinamos con ingredientes y referencias de Panamá, Madrid y Seúl. Cada sucursal aporta su propio carácter sin perder la esencia de nuestra mesa.</p>
       <div aria-label="Valores de BuenaVida" class="story-values">
        <article class="story-value">
-        <span class="story-value-number">
-         01
-        </span>
-        <div>
-         <h3 data-t="storyValue1Title">
-          Tradición
-         </h3>
-         <p data-t="storyValue1Text">
-          Recetas inspiradas en la cocina mexicana.
-         </p>
-        </div>
+        <span class="story-value-number">01</span>
+        <div><h3 data-t="storyValue1Title">Tradición</h3><p data-t="storyValue1Text">Recetas inspiradas en la cocina mexicana.</p></div>
        </article>
        <article class="story-value">
-        <span class="story-value-number">
-         02
-        </span>
-        <div>
-         <h3 data-t="storyValue2Title">
-          Creatividad
-         </h3>
-         <p data-t="storyValue2Text">
-          Nuevas combinaciones con identidad local.
-         </p>
-        </div>
+        <span class="story-value-number">02</span>
+        <div><h3 data-t="storyValue2Title">Creatividad</h3><p data-t="storyValue2Text">Nuevas combinaciones con identidad local.</p></div>
        </article>
        <article class="story-value">
-        <span class="story-value-number">
-         03
-        </span>
-        <div>
-         <h3 data-t="storyValue3Title">
-          Hospitalidad
-         </h3>
-         <p data-t="storyValue3Text">
-          Un espacio pensado para compartir.
-         </p>
-        </div>
+        <span class="story-value-number">03</span>
+        <div><h3 data-t="storyValue3Title">Hospitalidad</h3><p data-t="storyValue3Text">Un espacio pensado para compartir.</p></div>
        </article>
       </div>
       <div class="story-actions">
-       <a class="button" data-t="findUs" href="#sucursales">
-        Encuéntranos ↗
-       </a>
-       <a class="button outline" data-t="storyAboutLink" href="sobre-nosotros.html">
-        Conoce nuestra historia →
-       </a>
+       <a class="button" data-t="findUs" href="#sucursales">Encuéntranos ↗</a>
+       <a class="button outline" data-t="storyAboutLink" href="sobre-nosotros.html">Conoce nuestra historia →</a>
       </div>
       <aside class="story-social-card" aria-label="Redes sociales de BuenaVida">
        <div class="story-social-card__copy">
@@ -463,26 +237,16 @@
        </div>
        <div class="story-social-card__links" aria-label="Síguenos en redes sociales">
         <a aria-label="Instagram de BuenaVida" class="social-icon" href="https://www.instagram.com/" rel="noopener noreferrer" target="_blank" title="Instagram">
-         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-          <rect height="17.6" rx="5" width="17.6" x="3.2" y="3.2"></rect>
-          <circle cx="12" cy="12" r="4.1"></circle>
-          <circle class="icon-fill" cx="17.7" cy="6.5" r="1"></circle>
-         </svg>
+         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect height="17.6" rx="5" width="17.6" x="3.2" y="3.2"></rect><circle cx="12" cy="12" r="4.1"></circle><circle class="icon-fill" cx="17.7" cy="6.5" r="1"></circle></svg>
         </a>
         <a aria-label="Facebook de BuenaVida" class="social-icon" href="https://www.facebook.com/" rel="noopener noreferrer" target="_blank" title="Facebook">
-         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-          <path class="icon-fill" d="M13.7 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7.2v3H10v8z"></path>
-         </svg>
+         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path class="icon-fill" d="M13.7 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7.2v3H10v8z"></path></svg>
         </a>
         <a aria-label="TikTok de BuenaVida" class="social-icon" href="https://www.tiktok.com/" rel="noopener noreferrer" target="_blank" title="TikTok">
-         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-          <path class="icon-fill" d="M14.1 3h3.1c.2 2 1.3 3.6 3.2 4.3v3.2a9.1 9.1 0 0 1-3.2-1.1v6.2a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.3a3 3 0 1 0 1.9 2.8z"></path>
-         </svg>
+         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path class="icon-fill" d="M14.1 3h3.1c.2 2 1.3 3.6 3.2 4.3v3.2a9.1 9.1 0 0 1-3.2-1.1v6.2a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.3a3 3 0 1 0 1.9 2.8z"></path></svg>
         </a>
         <a aria-label="YouTube de BuenaVida" class="social-icon" href="https://www.youtube.com/" rel="noopener noreferrer" target="_blank" title="YouTube">
-         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-          <path class="icon-fill" d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.6 15.5v-7l6 3.5z"></path>
-         </svg>
+         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path class="icon-fill" d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.6 15.5v-7l6 3.5z"></path></svg>
         </a>
        </div>
       </aside>
@@ -492,230 +256,93 @@
    <section class="section wrap" id="sucursales">
     <div class="section-head reveal">
      <div>
-      <div class="eyebrow gold">
-       03 /
-       <span data-t="world">
-        EN EL MUNDO
-       </span>
-      </div>
-      <h2 data-t="branchTitle">
-       Tres destinos.
-       <em>
-        Un solo sabor.
-       </em>
-      </h2>
+      <div class="eyebrow gold">03 / <span data-t="world">EN EL MUNDO</span></div>
+      <h2 data-t="branchTitle">Tres destinos. <em>Un solo sabor.</em></h2>
      </div>
     </div>
-    <div class="branches-grid reveal" id="branchesGrid">
-    </div>
+    <div class="branches-grid reveal" id="branchesGrid"></div>
    </section>
    <section class="section booking" id="reservas">
     <div class="wrap booking-grid">
      <div class="reveal">
-      <div class="eyebrow gold">
-       04 /
-       <span data-t="yourTable">
-        TU MESA TE ESPERA
-       </span>
-      </div>
-      <h2 data-t="bookTitle">
-       Haz espacio para
-       <em>
-        lo bueno.
-       </em>
-      </h2>
-      <p data-t="bookDesc">
-       Elige tu sucursal, fecha y hora. Te esperamos con los sabores de México.
-      </p>
+      <div class="eyebrow gold">04 / <span data-t="yourTable">TU MESA TE ESPERA</span></div>
+      <h2 data-t="bookTitle">Haz espacio para <em>lo bueno.</em></h2>
+      <p data-t="bookDesc">Elige tu sucursal, fecha y hora. Te esperamos con los sabores de México.</p>
       <div class="booking-art">
        <img alt="Mascota de BuenaVida" src="assets/marca/mascota.svg"/>
-       <span aria-hidden="true" class="flame flame-d">
-       </span>
+       <span aria-hidden="true" class="flame flame-d"></span>
       </div>
      </div>
      <form class="panel reveal" id="reserveForm">
       <div class="form-head">
-       <span class="eyebrow gold" data-t="reservation">
-        RESERVACIÓN
-       </span>
-       <h3 data-t="book">
-        Reservar mesa
-       </h3>
-       <p class="muted" data-t="reserveHint">
-        Solicitud de reserva · sujeta a disponibilidad.
-       </p>
+       <span class="eyebrow gold" data-t="reservation">RESERVACIÓN</span>
+       <h3 data-t="book">Reservar mesa</h3>
+       <p class="muted" data-t="reserveHint">Solicitud de reserva · sujeta a disponibilidad.</p>
       </div>
-      <label>
-       <span data-t="branch">
-        Sucursal
-       </span>
-       <select id="reserveBranch" name="branch" required="">
-        <option value="0">
-         Panamá · USD
-        </option>
-        <option value="1">
-         Madrid · EUR
-        </option>
-        <option value="2">
-         Seúl · KRW
-        </option>
-       </select>
-      </label>
+      <label><span data-t="branch">Sucursal</span><select id="reserveBranch" name="branch" required=""><option value="0">Panamá · USD</option><option value="1">Madrid · EUR</option><option value="2">Seúl · KRW</option></select></label>
       <div class="form-row">
-       <label>
-        <span data-t="date">
-         Fecha
-        </span>
-        <input name="date" required="" type="date"/>
-       </label>
-       <label>
-        <span data-t="time">
-         Hora
-        </span>
-        <input name="time" required="" type="time"/>
-       </label>
+       <label><span data-t="date">Fecha</span><input name="date" required="" type="date"/></label>
+       <label><span data-t="time">Hora</span><input name="time" required="" type="time"/></label>
       </div>
       <div class="form-row">
-       <label>
-        <span data-t="guests">
-         Comensales
-        </span>
-        <input max="4" min="1" name="guests" required="" type="number" value="2"/>
-       </label>
-       <label>
-        <span data-t="meal">
-         Tipo de comida
-        </span>
-        <select name="meal">
-         <option data-t="lunch" value="Almuerzo">
-          Almuerzo
-         </option>
-         <option data-t="dinner" value="Cena">
-          Cena
-         </option>
-        </select>
-       </label>
+       <label><span data-t="guests">Comensales</span><input max="4" min="1" name="guests" required="" type="number" value="2"/></label>
+       <label><span data-t="meal">Tipo de comida</span><select name="meal"><option data-t="lunch" value="Almuerzo">Almuerzo</option><option data-t="dinner" value="Cena">Cena</option></select></label>
       </div>
-      <label>
-       <span data-t="allergies">
-        Alergias o restricciones (opcional)
-       </span>
-       <textarea maxlength="255" name="allergies" rows="2"></textarea>
-      </label>
-      <button class="button full" data-t="request" type="submit">
-       Solicitar reserva →
-      </button>
-      <p aria-live="polite" class="form-message" id="reserveMsg">
-      </p>
+      <label><span data-t="allergies">Alergias o restricciones (opcional)</span><textarea maxlength="255" name="allergies" rows="2"></textarea></label>
+      <button class="button full" data-t="request" type="submit">Solicitar reserva →</button>
+      <p aria-live="polite" class="form-message" id="reserveMsg"></p>
      </form>
     </div>
    </section>
-   <!-- Noticias en Home: 2 artículos sobre comida mexicana y 1 video con enlace a fuente -->
    <section aria-labelledby="newsHeading" class="section wrap reveal" id="noticias">
     <div class="section-head news-section-head">
      <div>
-      <div class="eyebrow gold">
-       05 /
-       <span data-t="newsEyebrow">
-        NOVEDADES Y CULTURA
-       </span>
-      </div>
-      <h2 data-t="newsTitle" id="newsHeading">
-       Historias de
-       <em>
-        nuestra cocina.
-       </em>
-      </h2>
-      <p class="muted news-intro" data-t="newsIntro">
-       Ideas, ingredientes y tradiciones que inspiran la experiencia BuenaVida.
-      </p>
+      <div class="eyebrow gold">05 / <span data-t="newsEyebrow">NOVEDADES Y CULTURA</span></div>
+      <h2 data-t="newsTitle" id="newsHeading">Historias de <em>nuestra cocina.</em></h2>
+      <p class="muted news-intro" data-t="newsIntro">Dos artículos y un video de referencia sobre la tradición culinaria mexicana.</p>
      </div>
-     <a class="button outline news-all-link" data-t="newsAllLink" href="sobre-nosotros.html">
-      Conoce BuenaVida ↗
-     </a>
+     <a class="button outline news-all-link" data-t="newsAllLink" href="sobre-nosotros.html">Conoce BuenaVida ↗</a>
     </div>
     <div class="news-grid">
      <article class="news-card">
-      <a aria-label="Explorar los tacos del menú" class="news-image" href="#menu">
-       <img alt="Selección de tacos mexicanos servidos para compartir" loading="lazy" src="assets/portada/tacos.jpg"/>
-       <span class="news-image-tag" data-t="news1Tag">
-        ORIGEN · MAÍZ
-       </span>
+      <a aria-label="Leer artículo en Directo al Paladar México sobre carnitas de cerdo" class="news-image" href="https://www.directoalpaladar.com.mx/comida-mexicana/como-hacer-carnitas-cerdo-coca-cola-para-reuniones-fin-ano-quedan-suaves-jugosas-llenas-sabor" target="_blank" rel="noopener noreferrer">
+       <img alt="Carnitas de cerdo para reuniones" loading="lazy" src="assets/Noticia/carnitas.jpeg"/>
+       <span class="news-image-tag">ARTÍCULO · DIRECTO AL PALADAR</span>
       </a>
       <div class="news-card-content">
-       <span class="news-index">
-        HISTORIA 01
-       </span>
-       <h3 data-t="news1Title">
-        El viaje del maíz a la tortilla
-       </h3>
-       <p data-t="news1Text">
-        El maíz es uno de los ingredientes que dan identidad a la cocina mexicana.
-                    Su transformación en masa y tortilla acompaña innumerables recetas.
-       </p>
-       <a class="news-read-link" href="#menu">
-        <span data-t="news1Link">
-         Explorar el menú
-        </span>
-        <span aria-hidden="true">
-         ↗
-        </span>
+       <span class="news-index">ARTÍCULO 01</span>
+       <h3>Carnitas de cerdo suaves y jugosas para reuniones</h3>
+       <p>Receta y consejos para lograr carnitas de cerdo tiernas y llenas de sabor ideales para compartir en reuniones.</p>
+       <a class="news-read-link" href="https://www.directoalpaladar.com.mx/comida-mexicana/como-hacer-carnitas-cerdo-coca-cola-para-reuniones-fin-ano-quedan-suaves-jugosas-llenas-sabor" target="_blank" rel="noopener noreferrer">
+        Leer en Directo al Paladar <span aria-hidden="true">↗</span>
        </a>
       </div>
      </article>
      <article class="news-card">
-      <a aria-label="Conocer la esencia de BuenaVida" class="news-image" href="#sobre-buena-vida">
-       <img alt="Interior acogedor de un restaurante preparado para recibir a sus visitantes" loading="lazy" src="assets/portada/restaurant.jpg"/>
-       <span class="news-image-tag" data-t="news2Tag">
-        COCINA · FUEGO
-       </span>
+      <a aria-label="Leer artículo en Gastronomadas sobre celebraciones con sabor a México" class="news-image" href="https://gastronomadas.com.mx/thanksgiving-con-sabor-a-mexico/" target="_blank" rel="noopener noreferrer">
+       <img alt="Mesa festiva con sabores mexicanos" loading="lazy" src="assets/Noticia/pavito.jpg"/>
+       <span class="news-image-tag">ARTÍCULO · GASTRONOMADAS</span>
       </a>
       <div class="news-card-content">
-       <span class="news-index">
-        HISTORIA 02
-       </span>
-       <h3 data-t="news2Title">
-        El fuego también tiene su lenguaje
-       </h3>
-       <p data-t="news2Text">
-        Tostar, asar y tatemar son técnicas que aportan aromas y profundidad.
-                    En BuenaVida, el fuego forma parte de nuestra inspiración.
-       </p>
-       <a class="news-read-link" href="#sobre-buena-vida">
-        <span data-t="news2Link">
-         Conocer nuestra esencia
-        </span>
-        <span aria-hidden="true">
-         ↗
-        </span>
+       <span class="news-index">ARTÍCULO 02</span>
+       <h3>Celebraciones de temporada con sabor a México</h3>
+       <p>Propuestas e ideas culinarias para llevar ingredientes y sabores mexicanos a mesas de celebración.</p>
+       <a class="news-read-link" href="https://gastronomadas.com.mx/thanksgiving-con-sabor-a-mexico/" target="_blank" rel="noopener noreferrer">
+        Leer en Gastronomadas <span aria-hidden="true">↗</span>
        </a>
       </div>
      </article>
      <article class="news-card">
-      <a aria-label="Descubrir las sucursales de BuenaVida" class="news-image" href="#sucursales">
-       <img alt="Tacos de fusión con carne estilo bulgogi y acompañamientos" loading="lazy" src="assets/platillos/tacos-de-bulgogi-al-pastor.jpg"/>
-       <span class="news-image-tag" data-t="news3Tag">
-        FUSIÓN · DESTINOS
-       </span>
+      <a aria-label="Ver video sobre la historia de los tacos al pastor en YouTube" class="news-image" href="https://www.youtube.com/watch?v=nTbxb7hBHwk" target="_blank" rel="noopener noreferrer">
+       <img alt="Video sobre la historia de los tacos al pastor" loading="lazy" src="assets/Noticia/historia.jpg">
+       <span class="news-image-tag">VIDEO · YOUTUBE</span>
       </a>
       <div class="news-card-content">
-       <span class="news-index">
-        HISTORIA 03
-       </span>
-       <h3 data-t="news3Title">
-        Tres ciudades, nuevas formas de compartir
-       </h3>
-       <p data-t="news3Text">
-        Panamá, Madrid y Seúl inspiran especialidades que combinan referencias locales
-                    con una base de cocina mexicana.
-       </p>
-       <a class="news-read-link" href="#sucursales">
-        <span data-t="news3Link">
-         Descubrir las sucursales
-        </span>
-        <span aria-hidden="true">
-         ↗
-        </span>
+       <span class="news-index">VIDEO 03</span>
+       <h3>La historia de los tacos al pastor</h3>
+       <p>Recorrido audiovisual sobre cómo la técnica del trompo y los sabores mexicanos dieron origen a uno de los clásicos más reconocidos.</p>
+       <a class="news-read-link" href="https://www.youtube.com/watch?v=nTbxb7hBHwk" target="_blank" rel="noopener noreferrer">
+        Ver video en YouTube <span aria-hidden="true">▶</span>
        </a>
       </div>
      </article>
@@ -723,65 +350,17 @@
    </section>
    <section class="section wrap contact-grid" id="contacto">
     <div class="reveal">
-     <div class="eyebrow gold">
-      06 /
-      <span data-t="contact">
-       CONTACTO
-      </span>
-     </div>
-     <h2 data-t="contactTitle">
-      Hablemos.
-     </h2>
-     <p data-t="contactDesc">
-      ¿Tienes preguntas sobre tu visita? Selecciona una sucursal para consultar sus datos de contacto.
-     </p>
-     <label>
-      <span data-t="branch">
-       Sucursal
-      </span>
-      <select id="contactBranch">
-       <option value="0">
-        Panamá
-       </option>
-       <option value="1">
-        Madrid
-       </option>
-       <option value="2">
-        Seúl
-       </option>
-      </select>
-     </label>
-     <div id="contactDetails">
-     </div>
+     <div class="eyebrow gold">06 / <span data-t="contact">CONTACTO</span></div>
+     <h2 data-t="contactTitle">Hablemos.</h2>
+     <p data-t="contactDesc">¿Tienes preguntas sobre tu visita? Selecciona una sucursal para consultar sus datos de contacto.</p>
+     <label><span data-t="branch">Sucursal</span><select id="contactBranch"><option value="0">Panamá</option><option value="1">Madrid</option><option value="2">Seúl</option></select></label>
+     <div id="contactDetails"></div>
     </div>
     <div class="faq reveal">
-     <h3 data-t="faq">
-      Preguntas frecuentes
-     </h3>
-     <details>
-      <summary data-t="q1">
-       ¿Cómo puedo reservar?
-      </summary>
-      <p data-t="a1">
-       Crea una cuenta, elige la sucursal, fecha, hora y número de personas.
-      </p>
-     </details>
-     <details>
-      <summary data-t="q2">
-       ¿Puedo modificar o cancelar mi reserva?
-      </summary>
-      <p data-t="a2">
-       Sí. En Mi cuenta podrás gestionar las solicitudes que hayas realizado.
-      </p>
-     </details>
-     <details>
-      <summary data-t="q3">
-       ¿En qué moneda se muestran los precios?
-      </summary>
-      <p data-t="a3">
-       En dólares, euros o wones según la sucursal que selecciones.
-      </p>
-     </details>
+     <h3 data-t="faq">Preguntas frecuentes</h3>
+     <details><summary data-t="q1">¿Cómo puedo reservar?</summary><p data-t="a1">Crea una cuenta, elige la sucursal, fecha, hora y número de personas.</p></details>
+     <details><summary data-t="q2">¿Puedo modificar o cancelar mi reserva?</summary><p data-t="a2">Sí. En Mi cuenta podrás gestionar las solicitudes que hayas realizado.</p></details>
+     <details><summary data-t="q3">¿En qué moneda se muestran los precios?</summary><p data-t="a3">En dólares, euros o wones según la sucursal que selecciones.</p></details>
     </div>
    </section>
   </main>
@@ -790,96 +369,47 @@
     <div class="footer-brand-block">
      <a aria-label="BuenaVida, volver al inicio" class="brand" href="#inicio">
       <img alt="" src="assets/marca/mascota.svg"/>
-      <span>
-       BUENAVIDA
-       <small>
-        RESTAURANTE MEXICANO
-       </small>
-      </span>
+      <span>BUENAVIDA<small>RESTAURANTE MEXICANO</small></span>
      </a>
-     <p data-t="footerDescription">
-      Cocina mexicana, sabores que conectan y momentos para compartir.
-     </p>
+     <p data-t="footerDescription">Cocina mexicana, sabores que conectan y momentos para compartir.</p>
     </div>
     <nav aria-label="Enlaces del pie de página" class="footer-nav">
-     <a data-t="home" href="#inicio">
-      Inicio
-     </a>
-     <a data-t="menu" href="#menu">
-      Menú
-     </a>
-     <a href="#noticias">
-      Noticias
-     </a>
-     <a href="sobre-nosotros.html">
-      Sobre nosotros
-     </a>
-     <a data-t="contact" href="#contacto">
-      Contacto
-     </a>
+     <a data-t="home" href="#inicio">Inicio</a>
+     <a data-t="menu" href="#menu">Menú</a>
+     <a href="#noticias">Noticias</a>
+     <a href="sobre-nosotros.html">Sobre nosotros</a>
+     <a data-t="contact" href="#contacto">Contacto</a>
     </nav>
-    <!-- Enlaces de ejemplo: configurar aquí los perfiles oficiales antes de publicar. -->
     <div class="footer-social-block">
-     <strong data-t="followUs">
-      Síguenos
-     </strong>
+     <strong data-t="followUs">Síguenos</strong>
      <div aria-label="Redes sociales de BuenaVida" class="social-links">
       <a aria-label="Instagram" class="social-icon" href="https://www.instagram.com/" rel="noopener noreferrer" target="_blank" title="Instagram">
-       <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
-        <rect height="17.6" rx="5" width="17.6" x="3.2" y="3.2">
-        </rect>
-        <circle cx="12" cy="12" r="4.1">
-        </circle>
-        <circle class="icon-fill" cx="17.7" cy="6.5" r="1">
-        </circle>
-       </svg>
+       <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><rect height="17.6" rx="5" width="17.6" x="3.2" y="3.2"></rect><circle cx="12" cy="12" r="4.1"></circle><circle class="icon-fill" cx="17.7" cy="6.5" r="1"></circle></svg>
       </a>
       <a aria-label="Facebook" class="social-icon" href="https://www.facebook.com/" rel="noopener noreferrer" target="_blank" title="Facebook">
-       <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
-        <path class="icon-fill" d="M13.7 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7.2v3H10v8z">
-        </path>
-       </svg>
+       <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path class="icon-fill" d="M13.7 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7.2v3H10v8z"></path></svg>
       </a>
       <a aria-label="TikTok" class="social-icon" href="https://www.tiktok.com/" rel="noopener noreferrer" target="_blank" title="TikTok">
-       <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
-        <path class="icon-fill" d="M14.1 3h3.1c.2 2 1.3 3.6 3.2 4.3v3.2a9.1 9.1 0 0 1-3.2-1.1v6.2a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.3a3 3 0 1 0 1.9 2.8z">
-        </path>
-       </svg>
+       <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path class="icon-fill" d="M14.1 3h3.1c.2 2 1.3 3.6 3.2 4.3v3.2a9.1 9.1 0 0 1-3.2-1.1v6.2a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.3a3 3 0 1 0 1.9 2.8z"></path></svg>
       </a>
       <a aria-label="YouTube" class="social-icon" href="https://www.youtube.com/" rel="noopener noreferrer" target="_blank" title="YouTube">
-       <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
-        <path class="icon-fill" d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.6 15.5v-7l6 3.5z">
-        </path>
-       </svg>
+       <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path class="icon-fill" d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.6 15.5v-7l6 3.5z"></path></svg>
       </a>
      </div>
     </div>
     <div class="footer-bottom">
-     <span>
-      © 2026 BuenaVida ·
-      <span data-t="demo">
-       Prototipo académico
-      </span>
-     </span>
-     <a data-t="backTop" href="#inicio">
-      Volver arriba ↑
-     </a>
+     <span>© 2026 BuenaVida · <span data-t="demo">Prototipo académico</span></span>
+     <a data-t="backTop" href="#inicio">Volver arriba ↑</a>
     </div>
    </div>
   </footer>
   <dialog id="modal">
    <div class="modal-top">
-    <span class="eyebrow gold">
-     BUENAVIDA
-    </span>
-    <button aria-label="Cerrar" class="icon-button" id="closeModal">
-     ×
-    </button>
+    <span class="eyebrow gold">BUENAVIDA</span>
+    <button aria-label="Cerrar" class="icon-button" id="closeModal">×</button>
    </div>
-   <div id="modalBody">
-   </div>
+   <div id="modalBody"></div>
   </dialog>
-  <div class="toast" id="toast" role="status">
-  </div>
+  <div class="toast" id="toast" role="status"></div>
  </body>
 </html>

@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#11100e">
-    <meta name="description" content="Conoce la esencia de BuenaVida: cocina mexicana, creatividad y una mesa que conecta Panamá, Madrid y Seúl.">
+    <meta name="description" content="Conoce la esencia de BuenaVida y al equipo detrás de este proyecto.">
     <title>BuenaVida | Sobre nosotros</title>
 
     <link rel="icon" href="assets/marca/mascota.svg">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/animaciones.css">
-  <link rel="stylesheet" href="css/paginas/sobre-nosotros.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/animaciones.css">
+    <link rel="stylesheet" href="css/paginas/sobre-nosotros.css">
 </head>
 
 <body class="about-page">
@@ -162,41 +162,85 @@
             </div>
         </section>
 
+        <section class="about-section" style="background: #1a1612;">
+            <div class="wrap">
+                <div class="about-section-heading">
+                    <span class="eyebrow gold">04 / EL EQUIPO</span>
+                    <h2>Detrás de <em>BuenaVida.</em></h2>
+                    <p>Los desarrolladores que hicieron posible esta experiencia.</p>
+                </div>
+
+                <div class="about-values-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                    
+                    <!-- Integrante 1 -->
+                    <article class="about-value-card" style="text-align: center;">
+                        <img src="assets/Integrantes/isac.jpg" alt="Issac Cisneros" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px; border: 2px solid var(--gold);">
+                        <h3 style="margin-bottom: 5px;">Issac Cisneros</h3>
+                        <p style="font-size: 14px; color: var(--gold); margin-bottom: 10px;">8-135-1980 · Desarrollo de Software</p>
+                        <p style="font-size: 13px; color: var(--muted); text-align: left;">
+                            Encargado del diseño de la base de datos y la implementación del backend en C#. Aprendió a manejar Entity Framework Core y a conectar la API con SQL Server.
+                        </p>
+                    </article>
+
+                    <!-- Integrante 2 -->
+                    <article class="about-value-card" style="text-align: center;">
+                        <img src="assets/Integrantes/gian.jpg" alt="Gian Saravia" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px; border: 2px solid var(--gold);">
+                        <h3 style="margin-bottom: 5px;">Gian Saravia</h3>
+                        <p style="font-size: 14px; color: var(--gold); margin-bottom: 10px;">8-1033-2310 · Desarrollo de Software</p>
+                        <p style="font-size: 13px; color: var(--muted); text-align: left;">
+                            Responsable de la lógica de los servicios (Roles, Platos, Reservas). Se enfocó en las reglas de negocio y en el manejo de los errores 409 Conflict.
+                        </p>
+                    </article>
+
+                    <!-- Integrante 3 -->
+                    <article class="about-value-card" style="text-align: center;">
+                        <img src="assets/Integrantes/hector.jpg" alt="Héctor García" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px; border: 2px solid var(--gold);">
+                        <h3 style="margin-bottom: 5px;">Héctor García</h3>
+                        <p style="font-size: 14px; color: var(--gold); margin-bottom: 10px;">4-830-1255 · Desarrollo de Software</p>
+                        <p style="font-size: 13px; color: var(--muted); text-align: left;">
+                            Líder del proyecto. Encargado de la arquitectura en capas, la seguridad (Login) y la integración final entre el frontend y la API.
+                        </p>
+                    </article>
+
+                    <!-- Integrante 4 -->
+                    <article class="about-value-card" style="text-align: center;">
+                        <img src="assets/Integrantes/luis.jpg" alt="Luis Miranda" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px; border: 2px solid var(--gold);">
+                        <h3 style="margin-bottom: 5px;">Luis Miranda</h3>
+                        <p style="font-size: 14px; color: var(--gold); margin-bottom: 10px;">8-994-1524 · Desarrollo de Software</p>
+                        <p style="font-size: 13px; color: var(--muted); text-align: left;">
+                            Encargado del diseño UI/UX del frontend y del consumo de la API con Fetch. Logró que la interfaz fuera responsiva y atractiva.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
         <!-- Redes sociales integradas en la página Sobre nosotros. -->
         <section class="about-social-section" aria-labelledby="aboutSocialTitle">
             <div class="wrap">
                 <div class="about-social-panel">
                     <div class="about-social-panel__ornament" aria-hidden="true">✦</div>
                     <div class="about-social-panel__copy">
-                        <span class="eyebrow gold">04 / SIGAMOS EN CONTACTO</span>
+                        <span class="eyebrow gold">05 / SIGAMOS EN CONTACTO</span>
                         <h2 id="aboutSocialTitle">La buena vida <em>se comparte.</em></h2>
                         <p>Encuentra inspiración, conoce nuestras novedades y acompáñanos en las redes sociales de BuenaVida.</p>
                     </div>
                     <div class="about-social-panel__links" aria-label="Redes sociales de BuenaVida">
                         <a aria-label="Instagram de BuenaVida" class="social-icon" href="https://www.instagram.com/" rel="noopener noreferrer" target="_blank" title="Instagram">
-                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-                                <rect height="17.6" rx="5" width="17.6" x="3.2" y="3.2"></rect>
-                                <circle cx="12" cy="12" r="4.1"></circle>
-                                <circle class="icon-fill" cx="17.7" cy="6.5" r="1"></circle>
-                            </svg>
+                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect height="17.6" rx="5" width="17.6" x="3.2" y="3.2"></rect><circle cx="12" cy="12" r="4.1"></circle><circle class="icon-fill" cx="17.7" cy="6.5" r="1"></circle></svg>
                             <span>Instagram</span>
                         </a>
                         <a aria-label="Facebook de BuenaVida" class="social-icon" href="https://www.facebook.com/" rel="noopener noreferrer" target="_blank" title="Facebook">
-                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-                                <path class="icon-fill" d="M13.7 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7.2v3H10v8z"></path>
-                            </svg>
+                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path class="icon-fill" d="M13.7 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7.2v3H10v8z"></path></svg>
                             <span>Facebook</span>
                         </a>
                         <a aria-label="TikTok de BuenaVida" class="social-icon" href="https://www.tiktok.com/" rel="noopener noreferrer" target="_blank" title="TikTok">
-                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-                                <path class="icon-fill" d="M14.1 3h3.1c.2 2 1.3 3.6 3.2 4.3v3.2a9.1 9.1 0 0 1-3.2-1.1v6.2a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.3a3 3 0 1 0 1.9 2.8z"></path>
-                            </svg>
+                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path class="icon-fill" d="M14.1 3h3.1c.2 2 1.3 3.6 3.2 4.3v3.2a9.1 9.1 0 0 1-3.2-1.1v6.2a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.3a3 3 0 1 0 1.9 2.8z"></path></svg>
                             <span>TikTok</span>
                         </a>
                         <a aria-label="YouTube de BuenaVida" class="social-icon" href="https://www.youtube.com/" rel="noopener noreferrer" target="_blank" title="YouTube">
-                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-                                <path class="icon-fill" d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.6 15.5v-7l6 3.5z"></path>
-                            </svg>
+                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path class="icon-fill" d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.6 15.5v-7l6 3.5z"></path></svg>
                             <span>YouTube</span>
                         </a>
                     </div>
