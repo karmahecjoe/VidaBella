@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11100e">
+    <title>BuenaVida | Cocina (Chef)</title>
+    <link rel="icon" href="assets/marca/mascota.svg">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/animaciones.css">
+    <link rel="stylesheet" href="css/paneles/dashboard.css">
+    <link rel="stylesheet" href="css/paneles/chef.css">
+</head>
+<body class="dashboard-body">
+    <!-- Cabecera compartida de los paneles internos. -->
+    <header class="dash-header">
+        <h1>Pantalla de cocina</h1>
+        <button class="btn-logout" onclick="CerrarSesion()" type="button">Cerrar sesión</button>
+    </header>
+
+    <!-- Las órdenes se insertan aquí desde vistas/chef.js. -->
+    <main class="dash-contenedor" id="contenedor-ordenes">
+        <p class="dash-message">Cargando órdenes pendientes...</p>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/vistas/chef.js"></script>
+</body>
+</html>

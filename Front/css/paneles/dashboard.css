@@ -1,0 +1,144 @@
+/* BuenaVida | Estilos compartidos de los paneles internos. */
+
+/* Paneles internos: estilos compartidos por administrador, chef y mesero. */
+
+body.dashboard-body {
+    --bg: #0f0e0c;
+    --surface: #1c1813;
+    --gold: #e9b64d;
+    --text: #fff3dc;
+    --muted: #c0b4a1;
+    --green: #28a745;
+    --red: #dc3545;
+    --orange: #f39c12;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.dash-header {
+    background-color: #000;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--gold);
+}
+
+.dash-header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--gold);
+    font-family: Georgia, serif;
+}
+
+.btn-logout {
+    background: transparent;
+    color: white;
+    border: 1px solid var(--muted);
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn-logout:hover {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.dash-contenedor {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.dash-card {
+    background-color: var(--surface);
+    border: 1px solid #3a2c1a;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.dash-header-card {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #3a2c1a;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.dash-id {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+.dash-info {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.dash-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px 0;
+}
+
+.dash-lista li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #444;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-accion {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #000;
+    background-color: var(--gold);
+}
+
+.btn-accion:hover {
+    background-color: #f7d88a;
+}
+
+.btn-accion.verde {
+    background-color: var(--green);
+    color: white;
+}
+
+.btn-accion.verde:hover {
+    background-color: #218838;
+}
+
+.estado-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.estado-abierta {
+    background-color: var(--red);
+    color: white;
+}
+
+.estado-encocina {
+    background-color: var(--orange);
+    color: #000;
+}
+
+

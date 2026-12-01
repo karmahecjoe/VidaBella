@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11100e">
+    <title>BuenaVida | Mesero</title>
+    <link rel="icon" href="assets/marca/mascota.svg">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/animaciones.css">
+    <link rel="stylesheet" href="css/paneles/dashboard.css">
+    <link rel="stylesheet" href="css/paneles/mesero.css">
+</head>
+<body class="dashboard-body">
+    <!-- Cabecera compartida de los paneles internos. -->
+    <header class="dash-header">
+        <h1>Panel de mesero</h1>
+        <button class="btn-logout" onclick="CerrarSesion()" type="button">Cerrar sesión</button>
+    </header>
+
+    <!-- Las mesas se insertan aquí desde vistas/mesero.js. -->
+    <main class="dash-contenedor" id="contenedor-mesas">
+        <p class="dash-message">Cargando estado de las mesas...</p>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/vistas/mesero.js"></script>
+</body>
+</html>

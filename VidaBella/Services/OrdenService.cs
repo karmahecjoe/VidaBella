@@ -63,5 +63,14 @@ namespace VidaBella.Services
             await _contexto.SaveChangesAsync();
             return true;
         }
+
+        public async Task<IReadOnlyList<OrdenDto>> ObtenerTodasAsync()
+        {
+            return await _contexto.Ordenes
+                .AsNoTracking()
+                .OrderByDescending(o => o.FechaHora)
+                .Select(o => new OrdenDto(o.Id, o.MesaId, o.Estado, o.FechaHora, o.Total))
+                .ToListAsync();
+        }
     }
 }

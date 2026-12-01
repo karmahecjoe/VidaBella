@@ -1,0 +1,11 @@
+/* Mesero | Estilos exclusivos del estado de las mesas. */
+
+.mesa-card { border-left: 5px solid transparent; }
+.mesa-card--libre { border-left-color: var(--green); }
+.mesa-card--ocupada { border-left-color: var(--red); }
+.mesa-status { color: #fff; }
+.mesa-status--libre { background: var(--green); }
+.mesa-status--ocupada { background: var(--red); }
+.mesa-actions { margin-top: 15px; }
+
+

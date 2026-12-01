@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11100e">
+    <title>BuenaVida | Administrador</title>
+    <link rel="icon" href="assets/marca/mascota.svg">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/animaciones.css">
+    <link rel="stylesheet" href="css/paneles/dashboard.css">
+    <link rel="stylesheet" href="css/paneles/admin.css">
+</head>
+<body class="dashboard-body">
+    <!-- Cabecera compartida de los paneles internos. -->
+    <header class="dash-header">
+        <h1>Panel de Administración</h1>
+        <button class="btn-logout" onclick="CerrarSesion()" type="button">Cerrar sesión</button>
+    </header>
+
+    <!-- Contenido exclusivo del administrador. -->
+    <main class="dash-main admin-main">
+        <h2 class="admin-title">Reporte de ventas</h2>
+        <p class="admin-subtitle">Resumen por sucursal generado desde la API.</p>
+
+        <section class="dash-card" aria-label="Reporte de ventas por sucursal">
+            <div class="admin-table-wrap">
+                <table class="reporte-tabla" id="tabla-reportes">
+                    <thead>
+                        <tr>
+                            <th>Sucursal</th>
+                            <th>Cant. órdenes</th>
+                            <th>Total ventas (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="3">Cargando datos...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="admin-note">
+            Este reporte utiliza el procedimiento almacenado
+            <strong>sp_ReporteVentasPorSucursal</strong> desde la API.
+        </p>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/vistas/admin.js"></script>
+</body>
+</html>

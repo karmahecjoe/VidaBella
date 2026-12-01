@@ -1,0 +1,520 @@
+/* BuenaVida | Componentes reutilizables del frontend. */
+
+/* Componentes comunes: formularios, paneles, diálogos y mensajes. */
+
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+select,
+summary {
+    touch-action: manipulation;
+}
+
+summary:focus-visible {
+    outline: 2px solid var(--gold2);
+    outline-offset: 4px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 30px;
+    display: grid;
+    gap: 16px;
+}
+
+.form-head h3 {
+    margin: 9px 0;
+}
+
+.form-head p {
+    font-size: 13px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+label {
+    display: grid;
+    gap: 7px;
+    font-weight: 600;
+    font-size: 13px;
+    min-width: 0;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 11px 12px;
+    background: #110f0d;
+    color: var(--cream);
+    color-scheme: dark;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.form-message {
+    font-size: 13px !important;
+    color: var(--gold2) !important;
+}
+
+details {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+details p {
+    margin-top: 10px;
+    font-size: 14px !important;
+}
+
+dialog {
+    background: var(--surface);
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+    color: var(--cream);
+    padding: 24px;
+    max-width: min(600px,calc(100% - 24px));
+    width: 100%;
+    max-height: 90dvh;
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: #000b;
+    backdrop-filter: blur(5px);
+}
+
+.modal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.modal-form {
+    display: grid;
+    gap: 15px;
+}
+
+.modal-form h3 {
+    margin-bottom: 10px;
+}
+
+.modal-switch {
+    background: none;
+    color: var(--gold);
+    border: 0;
+    text-decoration: underline;
+}
+
+.modal-photo {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 18px;
+}
+
+.status {
+    display: inline-block;
+    font-size: 12px;
+    border-radius: 20px;
+    padding: 3px 10px;
+    background: #55401a;
+    color: #ffe3a0;
+    width: max-content;
+}
+
+.status.cancelada {
+    background: #54251f;
+    color: #ffd2ca;
+}
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--gold);
+    color: #1d1408;
+    padding: 13px 20px;
+    border-radius: 8px;
+    z-index: 40;
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+    transition: .3s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal {
+    opacity: 1;
+}
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity .75s,transform .75s;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (max-width:760px) {
+.panel {
+    padding: 20px;
+}
+}
+
+.panel {
+    border-color: #94703b;
+    background: linear-gradient(145deg,#211910,#151310);
+    box-shadow: 0 22px 60px #0006;
+}
+
+.panel h3 {
+    font-size: 35px;
+    font-family: Georgia;
+}
+
+.panel label {
+    font-size: 14px;
+}
+
+/* Cuenta y perfil: formularios de acceso y datos del usuario. */
+
+dialog:has(.auth-layout) {
+    max-width: min(860px, calc(100% - 24px));
+    padding: 0;
+    overflow: hidden;
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 0.82fr 1.18fr;
+    min-height: 500px;
+}
+
+.auth-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 17px;
+    padding: 36px;
+    border-right: 1px solid #614a2a;
+    background: radial-gradient(ellipse at 20% 10%, #71421e75, transparent 55%), linear-gradient(150deg, #25190e, #120f0c);
+}
+
+.auth-brand-mark {
+    display: grid;
+    width: 82px;
+    height: 82px;
+    place-items: center;
+    margin-bottom: 8px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: #100d09;
+}
+
+.auth-brand-mark img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.auth-aside h3 {
+    color: var(--cream);
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 3vw, 38px);
+    line-height: 1.13;
+}
+
+.auth-aside > p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.auth-benefits {
+    display: grid;
+    gap: 10px;
+    margin: 4px 0 0;
+    padding: 0;
+    color: var(--gold2);
+    font-size: 12px;
+    list-style: none;
+}
+
+.auth-benefits li::before {
+    margin-right: 9px;
+    color: var(--gold);
+    content: "✦";
+}
+
+.auth-form {
+    align-content: center;
+    gap: 16px;
+    padding: 38px;
+}
+
+.auth-form-heading {
+    display: grid;
+    gap: 9px;
+    margin-bottom: 4px;
+}
+
+.auth-form-heading h3,
+.profile-panel-heading h3,
+.account-panel h3 {
+    color: var(--cream);
+    font-family: Georgia, serif;
+    font-size: 31px;
+}
+
+.auth-form-heading p,
+.profile-panel-heading p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.auth-form label,
+.profile-panel label {
+    gap: 8px;
+    color: var(--cream);
+}
+
+.auth-form input,
+.profile-panel input {
+    min-height: 47px;
+    border-color: #5b4529;
+    background: #100e0c;
+}
+
+.auth-form input:focus,
+.profile-panel input:focus {
+    border-color: var(--gold);
+}
+
+.auth-submit {
+    margin-top: 5px;
+}
+
+.auth-form-footer {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.auth-form-footer .modal-switch {
+    padding: 2px 4px;
+    color: var(--gold2);
+    font-weight: 800;
+}
+
+.account-panel,
+.profile-panel {
+    display: grid;
+    gap: 20px;
+}
+
+.account-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.account-panel-heading > div {
+    display: grid;
+    gap: 8px;
+}
+
+.account-avatar {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: #302213;
+    color: var(--gold2);
+    font-family: Georgia, serif;
+    font-size: 23px;
+}
+
+.account-user-card {
+    display: grid;
+    gap: 5px;
+    padding: 16px;
+    border: 1px solid #594326;
+    border-radius: 10px;
+    background: #17130f;
+}
+
+.account-user-card strong {
+    color: var(--cream);
+    font-size: 16px;
+}
+
+.account-user-card span,
+.account-user-card small {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.account-actions .button {
+    flex: 1 1 160px;
+}
+
+.account-reservations {
+    display: grid;
+    gap: 12px;
+}
+
+.account-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.account-section-heading > div {
+    display: grid;
+    gap: 6px;
+}
+
+.reservation-count {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold2);
+    font-weight: 800;
+}
+
+.reservation-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.reservation-location {
+    color: var(--gold2);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.reservation-card-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.account-empty-state {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    padding: 24px;
+    border: 1px dashed #604a2b;
+    border-radius: 10px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.account-empty-state span {
+    color: var(--gold);
+    font-size: 26px;
+}
+
+.profile-panel-heading {
+    display: grid;
+    gap: 9px;
+}
+
+@media (max-width: 650px) {
+dialog:has(.auth-layout) {
+    max-width: min(520px, calc(100% - 18px));
+    max-height: 92dvh;
+    overflow-y: auto;
+}
+.auth-layout {
+    grid-template-columns: 1fr;
+}
+.auth-aside {
+    gap: 10px;
+    padding: 22px 24px;
+    border-right: 0;
+    border-bottom: 1px solid #614a2a;
+}
+.auth-brand-mark {
+    width: 58px;
+    height: 58px;
+    margin: 0;
+}
+.auth-brand-mark img {
+    width: 46px;
+    height: 46px;
+}
+.auth-aside h3 {
+    max-width: 420px;
+    font-size: 25px;
+}
+.auth-aside > p,
+.auth-benefits {
+    display: none;
+}
+.auth-form {
+    padding: 24px;
+}
+}
+
+@media (max-width: 420px) {
+.account-actions {
+    flex-direction: column;
+}
+.account-actions .button {
+    width: 100%;
+}
+}
+
+/* Confirmación visual después de enviar una reserva. */
+.reservation-success-icon {
+    color: var(--gold);
+    font-size: 48px;
+    line-height: 1;
+}
+
