@@ -33,8 +33,6 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
-// Captura cualquier excepción no controlada y responde 500 sin exponer detalles internos.
-app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {

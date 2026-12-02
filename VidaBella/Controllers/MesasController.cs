@@ -43,5 +43,11 @@ namespace VidaBella.Controllers
                 return Conflict(new { mensaje = ex.Message }); // 409
             }
         }
+        [HttpPut("{id:int}/estado")]
+        public async Task<IActionResult> ActualizarEstado(int id, [FromBody] string nuevoEstado)
+        {
+            var actualizado = await _servicio.ActualizarEstadoAsync(id, nuevoEstado);
+            return actualizado ? NoContent() : NotFound(new { mensaje = "Mesa no encontrada" });
+        }
     }
 }
