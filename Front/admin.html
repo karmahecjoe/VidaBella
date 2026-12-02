@@ -3,48 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d0c0a">
     <title>BuenaVida | Administrador</title>
-    <link href="css/12-dashboard.css" rel="stylesheet"/>
-    <style>
-        .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
-        .reporte-tabla { width: 100%; border-collapse: collapse; }
-        .reporte-tabla th, .reporte-tabla td { padding: 12px; text-align: left; border-bottom: 1px solid #444; }
-        .reporte-tabla th { color: var(--gold); }
-        @media(max-width: 768px) { .admin-grid { grid-template-columns: 1fr; } }
-    </style>
+    <link rel="icon" href="assets/marca/mascota.svg">
+    <link rel="stylesheet" href="css/paneles/paneles.css">
 </head>
-<body class="dashboard-body">
+<body class="dashboard-body panel-admin">
     <header class="dash-header">
-        <h1>👑 Panel de Administración</h1>
-        <button class="btn-logout" onclick="CerrarSesion()">Cerrar sesión</button>
+        <a class="brand" href="#" aria-label="BuenaVida, panel de administración">
+            <img src="assets/marca/mascota.svg" alt="">
+            <span class="brand-name">BUENAVIDA<span class="brand-sub">RESTAURANTE MEXICANO</span></span>
+        </a>
+        <div class="dash-actions">
+            <span class="role-chip">Administrador</span>
+            <button class="btn-logout" onclick="CerrarSesion()" type="button">Cerrar sesión</button>
+        </div>
     </header>
 
-    <main style="padding: 30px; max-width: 1200px; margin: auto;">
-        <h2 style="color: var(--gold);">Reporte de Ventas (Procedimiento Almacenado)</h2>
-        
-        <div class="admin-grid">
-            <!-- Columna 1: Reporte de Ventas -->
-            <div class="dash-card">
-                <table class="reporte-tabla" id="tabla-reportes">
-                    <thead>
-                        <tr><th>Sucursal</th><th>Cant. Órdenes</th><th>Total Ventas (USD)</th></tr>
-                    </thead>
-                    <tbody><tr><td colspan="3">Cargando...</td></tr></tbody>
-                </table>
-            </div>
+    <main class="dash-main">
+        <h1 class="page-title">Panel de administración</h1>
+        <p class="page-sub">Consulta las ventas por sucursal y el personal registrado.</p>
 
-            <!-- Columna 2: Lista de Usuarios -->
-            <div class="dash-card">
-                <h3 style="margin-top:0; color: var(--gold);">Personal Registrado</h3>
-                <table class="reporte-tabla" id="tabla-usuarios">
-                    <thead>
-                        <tr><th>Nombre</th><th>Email</th><th>Rol</th></tr>
-                    </thead>
-                    <tbody><tr><td colspan="3">Cargando...</td></tr></tbody>
-                </table>
+        <section class="dash-section" aria-labelledby="titulo-ventas">
+            <div class="section-head">
+                <h2 id="titulo-ventas">Ventas por sucursal</h2>
+                <p>Solo órdenes pagadas · valores en USD</p>
             </div>
-        </div>
+            <div class="dash-panel">
+                <div class="table-wrap">
+                    <table class="reporte-tabla" id="tabla-reportes">
+                        <thead>
+                            <tr><th>Sucursal</th><th>Órdenes</th><th>Total ventas (USD)</th></tr>
+                        </thead>
+                        <tbody><tr><td colspan="3">Cargando...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="dash-section" aria-labelledby="titulo-personal">
+            <div class="section-head">
+                <h2 id="titulo-personal">Personal registrado</h2>
+                <p>Usuarios con acceso al sistema</p>
+            </div>
+            <div class="dash-panel">
+                <div class="table-wrap">
+                    <table class="reporte-tabla" id="tabla-usuarios">
+                        <thead>
+                            <tr><th>Nombre</th><th>Email</th><th>Rol</th></tr>
+                        </thead>
+                        <tbody><tr><td colspan="3">Cargando...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer class="dash-footer">
+        <a href="#">Contacto</a>
+        <a href="#">Preguntas frecuentes</a>
+        <a href="#">Sucursales</a>
+    </footer>
 
     <script src="js/dashboard.js"></script>
     <script src="js/vistas/admin.js"></script>

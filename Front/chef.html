@@ -3,24 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#11100e">
+    <meta name="theme-color" content="#0d0c0a">
     <title>BuenaVida | Cocina (Chef)</title>
     <link rel="icon" href="assets/marca/mascota.svg">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/animaciones.css">
-    <link rel="stylesheet" href="css/paneles/dashboard.css">
-    <link rel="stylesheet" href="css/paneles/chef.css">
+    <link rel="stylesheet" href="css/paneles/paneles.css">
 </head>
-<body class="dashboard-body">
-    <!-- Cabecera compartida de los paneles internos. -->
+<body class="dashboard-body panel-chef">
     <header class="dash-header">
-        <h1>Pantalla de cocina</h1>
-        <button class="btn-logout" onclick="CerrarSesion()" type="button">Cerrar sesión</button>
+        <a class="brand" href="#" aria-label="BuenaVida, pantalla de cocina">
+            <img src="assets/marca/mascota.svg" alt="">
+            <span class="brand-name">BUENAVIDA<span class="brand-sub">RESTAURANTE MEXICANO</span></span>
+        </a>
+        <div class="dash-actions">
+            <span class="role-chip">Chef</span>
+            <button class="btn-logout" onclick="CerrarSesion()" type="button">Cerrar sesión</button>
+        </div>
     </header>
 
-    <!-- Las órdenes se insertan aquí desde vistas/chef.js. -->
-    <main class="dash-contenedor" id="contenedor-ordenes">
-        <p class="dash-message">Cargando órdenes pendientes...</p>
+    <main class="dash-main">
+        <h1 class="page-title">Pantalla de cocina</h1>
+        <p class="page-sub">Órdenes pendientes de preparar.</p>
+
+        <!-- Las órdenes se insertan aquí desde vistas/chef.js. -->
+        <div class="dash-contenedor" id="contenedor-ordenes">
+            <p class="dash-message">Cargando órdenes pendientes...</p>
+        </div>
     </main>
 
     <script src="js/dashboard.js"></script>

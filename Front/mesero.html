@@ -2,46 +2,50 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d0c0a">
     <title>BuenaVida | Mesero</title>
-    <link href="css/12-dashboard.css" rel="stylesheet"/>
-    <style>
-        /* Estilos para el modal de pedido */
-        dialog { background: var(--surface); color: white; border: 1px solid var(--gold); border-radius: 10px; padding: 20px; width: 90%; max-width: 500px; }
-        dialog::backdrop { background: rgba(0,0,0,0.8); }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; color: var(--gold); }
-        .form-group select, .form-group input { width: 100%; padding: 10px; background: #111; color: white; border: 1px solid #444; border-radius: 5px; }
-        .lista-platos { max-height: 200px; overflow-y: auto; margin-bottom: 15px; border: 1px solid #444; padding: 10px; }
-        .plato-item { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px dashed #333; padding-bottom: 5px; }
-    </style>
+    <link rel="icon" href="assets/marca/mascota.svg">
+    <link rel="stylesheet" href="css/paneles/paneles.css">
 </head>
-<body class="dashboard-body">
+<body class="dashboard-body panel-mesero">
     <header class="dash-header">
-        <h1>🏃‍♂️ Panel de Mesero</h1>
-        <button class="btn-logout" onclick="CerrarSesion()">Cerrar sesión</button>
+        <a class="brand" href="#" aria-label="BuenaVida, panel de mesero">
+            <img src="assets/marca/mascota.svg" alt="">
+            <span class="brand-name">BUENAVIDA<span class="brand-sub">RESTAURANTE MEXICANO</span></span>
+        </a>
+        <div class="dash-actions">
+            <span class="role-chip">Mesero</span>
+            <button class="btn-logout" onclick="CerrarSesion()" type="button">Cerrar sesión</button>
+        </div>
     </header>
 
-    <div class="dash-contenedor" id="contenedor-mesas">
-        <p style="color: white; padding: 20px;">Cargando mesas...</p>
-    </div>
+    <main class="dash-main">
+        <h1 class="page-title">Panel de mesero</h1>
+        <p class="page-sub">Elige una mesa para tomar un pedido.</p>
 
-    <!-- MODAL PARA TOMAR PEDIDO -->
+        <div class="dash-contenedor" id="contenedor-mesas">
+            <p class="dash-message">Cargando mesas...</p>
+        </div>
+    </main>
+
+    <!-- Modal para tomar pedido -->
     <dialog id="modalPedido">
-        <h2 style="color: var(--gold); margin-top: 0;">Nueva Orden - Mesa <span id="modalMesaId"></span></h2>
-        
+        <h2 class="modal-title">Nueva orden · Mesa <span id="modalMesaId"></span></h2>
+
         <div class="form-group">
-            <label>Seleccionar Platos:</label>
+            <label>Seleccionar platos</label>
             <div class="lista-platos" id="listaPlatosModal"></div>
         </div>
 
         <div class="form-group">
-            <label>Notas / Indicaciones:</label>
-            <input type="text" id="notasPedido" placeholder="Ej: Sin cebolla, término medio...">
+            <label for="notasPedido">Notas o indicaciones</label>
+            <input type="text" id="notasPedido" placeholder="Ej: sin cebolla, término medio...">
         </div>
 
-        <div style="display: flex; gap: 10px; margin-top: 20px;">
-            <button class="btn-accion verde" onclick="crearOrden()">Crear Orden</button>
-            <button class="btn-accion" style="background:#444;" onclick="document.getElementById('modalPedido').close()">Cancelar</button>
+        <div class="modal-actions">
+            <button class="btn-accion secundario" onclick="document.getElementById('modalPedido').close()" type="button">Cancelar</button>
+            <button class="btn-accion verde" onclick="crearOrden()" type="button">Crear orden</button>
         </div>
     </dialog>
 
