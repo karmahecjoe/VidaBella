@@ -7,5 +7,6 @@ namespace VidaBella.Services
         Task<IReadOnlyList<MesaDto>> ObtenerTodasAsync();
         Task<MesaDto> CrearAsync(GuardarMesaDto dto);
         Task<bool> EliminarAsync(int id);
+        Task<bool> ActualizarEstadoAsync(int id, string nuevoEstado);
     }
 }

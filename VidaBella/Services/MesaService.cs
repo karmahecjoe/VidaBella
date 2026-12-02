@@ -62,6 +62,15 @@ namespace VidaBella.Services
             await _contexto.SaveChangesAsync();
             return true;
         }
+        public async Task<bool> ActualizarEstadoAsync(int id, string nuevoEstado)
+        {
+            var mesa = await _contexto.Mesas.FindAsync(id);
+            if (mesa == null) return false;
+
+            mesa.Estado = nuevoEstado;
+            await _contexto.SaveChangesAsync();
+            return true;
+        }
     }
 }
 
